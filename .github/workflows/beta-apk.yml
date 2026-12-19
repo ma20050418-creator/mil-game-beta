@@ -1,0 +1,81 @@
+# 베타 APK 자동 빌드: GitHub에 올리거나 Actions 탭에서 "Run workflow"를 누르면
+# 클라우드에서 안드로이드 APK를 만들어 Releases에 올린다. (PC·Android Studio 불필요)
+name: Beta APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: 파일 정리 (휴대폰에서 폴더 없이 한꺼번에 올린 경우)
+        run: |
+          if [ -f index.html ] && [ ! -f www/index.html ]; then
+            mkdir -p www src resources
+            mv index.html www/
+            mv native.js src/
+            mv icon.png splash.png splash-dark.png resources/
+          fi
+          ls -R www src resources
+
+      - name: 패키지 설치 · 브리지 빌드
+        run: |
+          npm install
+          npm run build
+
+      - name: 안드로이드 프로젝트 생성
+        run: |
+          npx cap add android
+          npx capacitor-assets generate --android --assetPath resources
+
+      - name: AdMob 테스트 앱 ID 등록 (없으면 앱이 바로 꺼짐)
+        run: |
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's#</application>#    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-3940256099942544~3347511713"/>\n    </application>#' $M
+          grep -n "APPLICATION_ID" $M
+
+      - name: 버전 번호 매기기
+        run: |
+          G=android/app/build.gradle
+          sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/" $G
+          sed -i "s/versionName \"1.0\"/versionName \"0.${{ github.run_number }}-beta\"/" $G
+
+      - name: APK 빌드
+        run: |
+          npx cap sync android
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../ibyeong-daejang-beta-${{ github.run_number }}.apk
+
+      - name: 다운로드용 업로드 (Actions)
+        uses: actions/upload-artifact@v4
+        with:
+          name: beta-apk-${{ github.run_number }}
+          path: ibyeong-daejang-beta-*.apk
+
+      - name: 휴대폰에서 받기 쉽게 Releases에 게시
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: beta-${{ github.run_number }}
+          name: 베타 ${{ github.run_number }}
+          prerelease: true
+          body: 휴대폰에서 아래 APK를 눌러 받은 뒤 설치하세요. (출처를 알 수 없는 앱 설치 허용 필요)
+          files: ibyeong-daejang-beta-*.apk
