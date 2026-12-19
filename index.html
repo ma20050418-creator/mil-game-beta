@@ -108,7 +108,7 @@ html,body{height:100%}body{overflow:hidden;background:light-dark(#cfc8b0,#0e100b
 </section>
 <section class="view" id="v-stat"><div class="card"><h2>실적 · 진급 전망</h2><div id="perf"></div></div><div class="card"><h2>능력치</h2><p id="who"></p><div id="stats"></div><div id="fat"></div><p class="hint" id="tick"></p></div><div class="card"><h2>성격</h2><div id="trt"></div><button id="ren">이름 바꾸기</button></div></section>
 <section class="view" id="v-coh"><div class="card"><h2>동기 현황</h2><div id="coh"></div></div><div class="card"><h2>인물 관계</h2><div id="rel"></div></div></section>
-<section class="view" id="v-log"><div class="card"><h2>수양록</h2><ul id="log"></ul><div class="foot"><span class="hint">ver 0.9.4 beta</span><button id="reset">처음부터</button></div></div></section>
+<section class="view" id="v-log"><div class="card"><h2>수양록</h2><ul id="log"></ul><div class="foot"><span class="hint">ver 0.9.6 beta</span><button id="reset">처음부터</button></div></div></section>
 <section class="view" id="v-ach"><div class="card"><h2>업적 · 도감</h2><div id="ach"></div><p class="hint" id="leg"></p></div><div class="card"><h2>기록 관리</h2><p class="hint">업적, 도감, 엔딩, 계승 포인트, 최고 기록, 진행 중인 판을 모두 지우고 1회차부터 다시 시작합니다. 되돌릴 수 없습니다.</p><button id="wipe">기록 완전 초기화</button></div><div class="card" id="devcard"><h2>개발자 테스트</h2><p class="hint">진엔딩과 악몽을 건너뛰고 전시 모드를 바로 시작합니다. 전시 모드 해금 기록이 남고, 진행 중인 판은 새 판으로 바뀝니다.</p><button id="devwar">전시 모드 바로 해보기</button><button id="devkma">육사 해금 (테스트)</button><div class="devt"><button id="mtog"></button></div><p class="hint">베타 버전: 광고·멤버십 기능이 없습니다. 진급 확률과 계산 근거는 모두 공개됩니다.</p></div></section>
 </main>
 <div id="gobar"><button id="go" disabled>행동 4개를 선택</button></div>
@@ -364,7 +364,7 @@ const an=a=>(ACTN[S.career]||{})[a.id]||a.n;
 const yr=()=>Math.floor(Math.max(S.nm-1,0)/12)+1;
 const lg=t=>S.log.push({m:isK()?`${CAR[S.career]} ${yr()}년차`:S.career=='cad'?PATH[S.cpath].s:S.m,t});
 const pmon=()=>(2+S.m+(S.nm||0))%12;
-const SFN=2,SFSTR=50,PSF=['특전사 팀장','특전사 팀장','특전사 중대장','특전사 지역대장','특전사 대대장'],P707=['707 팀원','707 팀원','707 팀장','707 지역대장','707 부단장','707특수임무단장'];
+const SFN=2,SFSTR=85,S707=94,PSF=['특전사 팀장','특전사 팀장','특전사 중대장','특전사 지역대장','특전사 대대장'],P707=['707 팀원','707 팀원','707 팀장','707 지역대장','707 부단장','707특수임무단장'];
 const post=()=>S.b707?P707[Math.min(S.orank,5)]:S.post=='sf'?PSF[Math.min(S.orank,4)]:S.kp?S.kp.n:S.orank<2||S.post!='staff'?POSTC[S.orank]:POSTS[S.orank];
 const KP=[
  [{n:'GOP 수색소대장',a:'front',t:'cmd'},{n:'사관학교 훈육장교',a:'rear',t:'staff'}],
@@ -660,7 +660,7 @@ function afterEv(){if(S.war){const ov=S.w.over;S.ev=null;S.res=null;S.mgr=null;i
  else S.phase=S.m>=18?'end':'plan';
  if(S.phase=='plan')newMonth();render()}
 const ACHS=[
- ['특전사','특수전 보직을 2회 완수한다',null,{str:8,ldr:5,men:5}],['707특수임무단','707특수임무단으로 전직한다',null,{str:10,skl:8,ldr:5,men:5}],['그림자 전사','707특수임무단장(대령)으로 전역한다',s=>s.b707&&s.orank>=5&&s.phase=='done',{str:12,skl:10,ldr:10,rep:8,men:8}],
+ ['특전사','특수전 보직을 2회 완수한다',null,{str:8,ldr:5,men:5}],['707특수임무단','707특수임무단으로 전직한다',null,{str:15,skl:12,ldr:10,rep:8,men:8}],['그림자 전사','707특수임무단장(대령)으로 전역한다',s=>s.b707&&s.orank>=5&&s.phase=='done',{str:20,skl:18,ldr:18,rep:15,men:12}],
  ['첫 진급','일병으로 진급한다',s=>s.rank>=1,{men:5}],['병장','병장까지 진급한다',s=>s.rank>=3,{ldr:3}],
  ['특등사수','사격에서 특급을 받는다',null,{skl:4}],['특급전사','특급전사 도전에서 특급을 받는다',null,{str:4}],
  ['분대장','분대장 직책을 맡는다',null,{ldr:4}],['하사 임관','부사관으로 임관한다',s=>s.career=='nco',{skl:3}],
@@ -1053,11 +1053,11 @@ function tryKey(i){const k=KP[S.orank][i],p=kpP(k);
  else{S.yr.tried=1;S.yr.msg=`${k.n} 임명 심사에서 다른 후보가 선발됐다. 일반 보직으로 이동한다.`}
  render()}
 function sfBtns(){let b='';const sf=S.sf||0,el=S.orank>=1&&S.orank<=4;
- if(el){const ok=S.str>=SFSTR;b+=`<button class="pick sf" data-yr="sf" ${ok?'':'disabled'}>특수전사령부 지원 · ${PSF[S.orank]}<small>${ok?'2년 임무 · 매달 체력·리더십 크게 상승, 피로 많음':`체력 ${SFSTR} 이상 필요 (현재 ${Math.round(S.str)})`} · 특수전 경력 ${sf}/${SFN}회${sf>=SFN?' · 특전사 ✓':''}</small></button>`}
- if(S.ach.includes('특전사')&&S.orank>=2&&S.orank<=4)b+=`<button class="pick wr" data-yr="j707">707특수임무단 전직<small>되돌릴 수 없다 · 장군 진급 불가 (대령이 끝) · 대신 다음 인생에 쓸 강력한 칭호를 얻는다</small></button>`;
+ if(el){const ok=S.str>=SFSTR;b+=`<button class="pick sf" data-yr="sf" ${ok?'':'disabled'}>특수전사령부 지원 · ${PSF[S.orank]}<small>${ok?'2년 임무 · 매달 체력·리더십 크게 상승, 피로 많음':`선발 체력검정: 체력 ${SFSTR} 이상 필요 (현재 ${Math.round(S.str)})`} · 특수전 경력 ${sf}/${SFN}회${sf>=SFN?' · 특전사 ✓':''}</small></button>`}
+ if(S.ach.includes('특전사')&&S.orank>=2&&S.orank<=4){const ok=S.str>=S707;b+=`<button class="pick wr" data-yr="j707" ${ok?'':'disabled'}>707특수임무단 전직<small>${ok?'되돌릴 수 없다 · 장군 진급 불가 (대령이 끝) · 대신 다음 인생에 쓸 강력한 칭호를 얻는다':`선발 체력검정: 체력 ${S707} 이상 필요 (현재 ${Math.round(S.str)})`}</small></button>`}
  return b}
-function goSF(){S.post='sf';S.kp=null;S.unit='rear';lg(`특수전사령부 전입: ${post()}`);toast('특수전사령부 전입');S.phase='plan';newMonth();snap();render()}
-function join707(){S.b707=1;S.post='707';S.kp=null;S.unit='rear';ach('707특수임무단');lg('707특수임무단으로 전직했다. 별 대신 그림자의 길을 택했다.');cele('707특수임무단 전직','대테러 특수임무부대','big');S.phase='plan';newMonth();snap();render()}
+function goSF(){if(S.str<SFSTR)return;S.post='sf';S.kp=null;S.unit='rear';lg(`특수전사령부 전입: ${post()}`);toast('특수전사령부 전입');S.phase='plan';newMonth();snap();render()}
+function join707(){if(S.str<S707)return;S.b707=1;S.post='707';S.kp=null;S.unit='rear';ach('707특수임무단');lg('707특수임무단으로 전직했다. 별 대신 그림자의 길을 택했다.');cele('707특수임무단 전직','대테러 특수임무부대','big');S.phase='plan';newMonth();snap();render()}
 function rotNormal(t){S.post=t;if(early()){S.unit=opp();lg(`전출: ${UNIT[S.unit].s} 지역 ${post()}`)}S.phase='plan';newMonth();snap();render()}
 
 function ff(){let n=0;while(n++<20){if(S.phase=='plan'){autoFill();advance()}else if(S.phase=='event')pick(S.ev.mg?1:0);else if(S.phase=='mgr')afterEv();else break}}
@@ -1073,6 +1073,7 @@ function retire(title,txt){
  const sum=ST.reduce((a,[k])=>a+S[k],0),clean=!S.flags.hurt&&!S.flags.slip,N=isN(),O=isO();
  const br=[['능력치 총합',Math.floor(sum/25)],['업적',S.ach.length*2],['무사고 복무',clean?2:0],['전방 복무',S.unit=='front'?4:0]];
  if(N)br.push(['부사관 계급 '+NR[S.nrank],[2,4,7,11][S.nrank]],['부사관 복무 '+Math.floor(S.nm/12)+'년',Math.floor(S.nm/12)]);
+ if(O&&S.b707)br.push(['707특수임무단 복무',12],...(S.orank>=5?[['707특수임무단장',15]]:[]));
  if(O)br.push(['장교 계급 '+OR[S.orank],[2,3,4,6,8,11,16,20,25,32][S.orank]],['장교 복무 '+Math.floor(S.nm/12)+'년',Math.floor(S.nm/12)]);
  const pts=br.reduce((a,x)=>a+x[1],0),sc=score();
  if(O&&!S.war&&S.cpath!='kma'&&S.orank>=3){const was=kmaOpen();L.maj=L.maj||{};L.maj[S.cpath]=1;if(!was&&kmaOpen())setTimeout(()=>{note('육군사관학교 해금','다음 인생부터 육사 출신으로 시작할 수 있다',3);cele('육사 해금!','세 출신 모두 소령 이상 전역','big')},600)}
