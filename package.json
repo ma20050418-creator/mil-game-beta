@@ -1,0 +1,27 @@
+{
+  "name": "ibyeong-to-daejang",
+  "version": "1.0.0",
+  "private": true,
+  "description": "이병에서 대장까지 - 한국 육군 군생활 육성 게임",
+  "scripts": {
+    "build": "esbuild src/native.js --bundle --format=iife --target=es2019 --outfile=www/native.js",
+    "sync": "npm run build && cap sync",
+    "android": "npm run sync && cap open android",
+    "ios": "npm run sync && cap open ios",
+    "assets": "capacitor-assets generate --assetPath resources"
+  },
+  "dependencies": {
+    "@capacitor-community/admob": "^8.0.0",
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/haptics": "^8.0.0",
+    "@capacitor/ios": "^8.0.0",
+    "@capacitor/preferences": "^8.0.0",
+    "@revenuecat/purchases-capacitor": "^13.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "latest",
+    "@capacitor/cli": "^8.0.0",
+    "esbuild": "^0.25.0"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "appId": "com.example.ibyeongdaejang",
+  "appName": "이병에서 대장까지",
+  "webDir": "www",
+  "backgroundColor": "#3e4b20",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never" }
+}
