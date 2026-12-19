@@ -14,6 +14,9 @@ h1,h2,h3{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;
 button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}button:disabled{cursor:default;opacity:.45}
 .hint{color:var(--mut);font-size:14px;margin:6px 0 0}.chip{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--bg);font-size:14px;margin:0 6px 6px 0}.up{color:var(--ol)}.dn{color:var(--ac)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.tag.ctr{background:#5a6b2f;color:#f4f1e4}.tag.cev{background:#8a3b2a;color:#fff}.note.bad{color:#9a2a1a}
+.tag.csrc{background:#2f4a6b;color:#fff}
+.tag.csf{background:#1c2113;color:#c9a227}.pick.sf{border-color:#1c2113}
 </style></head><body>
 
 <style>
@@ -105,8 +108,8 @@ html,body{height:100%}body{overflow:hidden;background:light-dark(#cfc8b0,#0e100b
 </section>
 <section class="view" id="v-stat"><div class="card"><h2>실적 · 진급 전망</h2><div id="perf"></div></div><div class="card"><h2>능력치</h2><p id="who"></p><div id="stats"></div><div id="fat"></div><p class="hint" id="tick"></p></div><div class="card"><h2>성격</h2><div id="trt"></div><button id="ren">이름 바꾸기</button></div></section>
 <section class="view" id="v-coh"><div class="card"><h2>동기 현황</h2><div id="coh"></div></div><div class="card"><h2>인물 관계</h2><div id="rel"></div></div></section>
-<section class="view" id="v-log"><div class="card"><h2>수양록</h2><ul id="log"></ul><div class="foot"><span class="hint">ver 0.9 beta</span><button id="reset">처음부터</button></div></div></section>
-<section class="view" id="v-ach"><div class="card"><h2>업적 · 도감</h2><div id="ach"></div><p class="hint" id="leg"></p></div><div class="card"><h2>기록 관리</h2><p class="hint">업적, 도감, 엔딩, 계승 포인트, 최고 기록, 진행 중인 판을 모두 지우고 1회차부터 다시 시작합니다. 되돌릴 수 없습니다.</p><button id="wipe">기록 완전 초기화</button></div><div class="card" id="devcard"><h2>개발자 테스트</h2><p class="hint">진엔딩과 악몽을 건너뛰고 전시 모드를 바로 시작합니다. 전시 모드 해금 기록이 남고, 진행 중인 판은 새 판으로 바뀝니다.</p><button id="devwar">전시 모드 바로 해보기</button><div class="devt"><button id="mtog"></button></div><p class="hint">베타 버전: 광고·멤버십 기능이 없습니다. 진급 확률과 계산 근거는 모두 공개됩니다.</p></div></section>
+<section class="view" id="v-log"><div class="card"><h2>수양록</h2><ul id="log"></ul><div class="foot"><span class="hint">ver 0.9.4 beta</span><button id="reset">처음부터</button></div></div></section>
+<section class="view" id="v-ach"><div class="card"><h2>업적 · 도감</h2><div id="ach"></div><p class="hint" id="leg"></p></div><div class="card"><h2>기록 관리</h2><p class="hint">업적, 도감, 엔딩, 계승 포인트, 최고 기록, 진행 중인 판을 모두 지우고 1회차부터 다시 시작합니다. 되돌릴 수 없습니다.</p><button id="wipe">기록 완전 초기화</button></div><div class="card" id="devcard"><h2>개발자 테스트</h2><p class="hint">진엔딩과 악몽을 건너뛰고 전시 모드를 바로 시작합니다. 전시 모드 해금 기록이 남고, 진행 중인 판은 새 판으로 바뀝니다.</p><button id="devwar">전시 모드 바로 해보기</button><button id="devkma">육사 해금 (테스트)</button><div class="devt"><button id="mtog"></button></div><p class="hint">베타 버전: 광고·멤버십 기능이 없습니다. 진급 확률과 계산 근거는 모두 공개됩니다.</p></div></section>
 </main>
 <div id="gobar"><button id="go" disabled>행동 4개를 선택</button></div>
 <nav id="tabs">
@@ -177,11 +180,13 @@ const ACT=[
  {id:'study',n:'주특기 공부',d:'주특기 ▲▲ 멘탈 ▼',e:{skl:4,men:-1},f:8},
  {id:'rest',n:'개인정비',d:'피로 ▼▼ 멘탈 ▲',e:{men:3},f:-25},
  {id:'bond',n:'전우와 교류',d:'리더십 ▲ 멘탈 ▲ 평판 ▲',e:{ldr:2,men:2,rep:1},f:4}];
-const SEASON={0:{t:'혹한기 훈련',mg:'train',st:'str',d:'영하 20도의 야외 숙영과 설한지 행군. 대열에서 처지지 않아야 한다.'},6:{t:'유격 훈련',mg:'train',st:'str',d:'PT 체조와 장애물 코스가 이어지는 한 주. 박자를 놓치면 처음부터다.'},7:{t:'을지 자유의 방패(UFS) 연습',mg:'skill',st:'skl',d:'8월 한미 연합연습. 지휘소연습에서 절차대로 상황을 처리해야 한다.'}};
+const SEASON={0:{t:'혹한기 훈련',cat:'tr',mg:'train',st:'str',d:'영하 20도의 야외 숙영과 설한지 행군. 대열에서 처지지 않아야 한다.'},6:{t:'유격 훈련',cat:'tr',mg:'train',st:'str',d:'PT 체조와 장애물 코스가 이어지는 한 주. 박자를 놓치면 처음부터다.'},7:{t:'을지 자유의 방패(UFS) 연습',cat:'tr',mg:'skill',st:'skl',d:'8월 한미 연합연습. 지휘소연습에서 절차대로 상황을 처리해야 한다.'}};
 const EV=[
  {t:'당직 근무 추가',d:'인원이 부족해 이번 달 당직이 한 번 더 잡혔다.',c:[{l:'묵묵히 선다',e:{rep:2,fat:10}}]},
  {t:'가족 면회',d:'주말에 가족이 면회를 왔다. 오랜만에 바깥 음식을 먹었다.',c:[{l:'충전 완료',e:{men:8,fat:-5}}]},
- {t:'사격 측정',all:1,mg:'shoot',st:'skl',a:'특등사수',d:'분기 사격 측정. 흔들리는 조준점을 잡아 10발을 쏜다. 특급이면 특등사수.'},
+ {t:'사격 측정',all:1,cat:'ev',mg:'shoot',st:'skl',a:'특등사수',d:'분기 사격 측정. 흔들리는 조준점을 잡아 10발을 쏜다. 특급이면 특등사수.'},
+ {t:'병기본 평가',cat:'ev',mg:'skill',st:'skl',steps:['방독면','지혈','수하','보고'],d:'분기 병 기본훈련 평가. 화생방 방독면 착용, 응급처치, 경계 수하 절차를 순서대로 수행해야 한다.'},
+ {t:'체력 측정',cat:'ev',mg:'train',st:'str',d:'분기 체력 측정. 팔굽혀펴기, 윗몸일으키기, 3km 달리기 페이스를 지켜야 한다.'},
  {t:'주특기 평가',all:1,mg:'skill',st:'skl',d:'분기 주특기 평가. 장비 조작 절차를 순서대로 수행해야 한다.'},
  {t:'특급전사 도전',w:s=>s.str>=40&&!s.ach.includes('특급전사'),mg:'train',st:'str',a:'특급전사',d:'팔굽혀펴기, 윗몸일으키기, 3km 달리기를 모두 특급으로 통과해야 한다.'},
  {t:'떠넘겨진 일',w:s=>s.rank<=1,d:'선임이 자기 몫의 작업을 슬쩍 떠넘긴다.',c:[{l:'일단 해낸다',e:{fat:10,men:-6,rep:1}},{l:'분대장과 상의한다',e:{men:3,ldr:2,rep:-1}}]},
@@ -211,7 +216,7 @@ const EV=[
  {t:'훈련 계획 수립',nco:1,d:'다음 분기 소대 훈련 계획을 맡았다.',c:[{l:'꼼꼼히 새로 짠다',e:{skl:2,ldr:2,fat:8}},{l:'작년 계획을 고쳐 쓴다',e:{rep:-1,fat:2}}]},
  {t:'중대장과 의견 충돌',nco:1,d:'훈련 방식을 두고 중대장과 의견이 갈렸다.',c:[{l:'근거를 들어 설득한다',e:{ldr:3,men:-3}},{l:'지시를 따른다',e:{rep:1,men:-2}}]},
  {t:'관심병사 상담',nco:1,d:'적응에 어려움을 겪는 병사가 있다.',c:[{l:'매주 직접 면담한다',e:{ldr:4,men:-2,fat:6}},{l:'상담관에게 연계한다',e:{ldr:1,rep:1}}]},
- {t:'간부 전투력 측정',nco:1,mg:'train',st:'str',d:'연 2회 간부 체력·전투력 측정. 3km 달리기 페이스를 유지해야 한다.'},
+ {t:'간부 전투력 측정',all:1,nco:1,cat:'ev',mg:'train',st:'str',d:'연 2회 간부 체력·전투력 측정. 3km 달리기 페이스를 유지해야 한다.'},
  {t:'신병 전입',nco:1,d:'분대에 신병이 전입 왔다.',c:[{l:'직접 적응을 돕는다',e:{ldr:3,fat:5}},{l:'선임 병사에게 맡긴다',e:{ldr:1}}]},
  {t:'표창 추천',nco:1,w:s=>s.rep>=60,d:'그동안의 근무를 인정받아 사단장 표창 후보에 올랐다.',c:[{l:'감사히 받는다',e:{rep:5,men:4}}]}];
 const TEMP={adm:'꼼꼼함',cook:'손재주',drv:'침착함',inf:'근성',art:'계산력'};
@@ -310,8 +315,14 @@ const CADET=[
  {d:'병과 분류 면담. 희망 병과를 말할 수 있다.',c:[
   {l:'보병',e:{},p:{inf:2}},{l:'포병',e:{},p:{art:2}},{l:'기갑',e:{},p:{drv:2}},{l:'행정·군수',e:{},p:{adm:1,cook:1}},{l:'어디든 좋습니다',e:{men:2},p:{}}]}];
 EV.push(
- {t:'과학화전투훈련 (KCTC)',all:1,mg:'shoot',st:'skl',d:'인제 과학화전투훈련단. 마일즈 장비를 차고 전문 대항군과 교전한다. 먼저 맞히는 쪽이 산다.'},
- {t:'호국훈련',all:1,w:s=>[9,10].includes(pmon()),mg:'train',st:'str',d:'가을 대규모 야외 기동훈련. 밤낮 없는 기동에서 페이스를 지켜야 한다.'},
+ {t:'천리행군',off:1,w:s=>s.post=='sf'||s.b707,cat:'tr',mg:'train',st:'str',d:'완전군장으로 400km를 걷는 특전사의 통과의례. 페이스를 잃으면 대열에서 떨어진다.'},
+ {t:'고공강하 훈련',off:1,w:s=>s.post=='sf'||s.b707,cat:'tr',mg:'skill',st:'skl',steps:['이탈','자세','개산','착지'],d:'수송기 문이 열리고 바람 소리가 귀를 때린다. 절차 하나만 틀려도 위험하다.'},
+ {t:'해상 침투 훈련',off:1,w:s=>s.b707,cat:'tr',mg:'skill',st:'skl',steps:['침투','은거','타격','철수'],d:'야간 해상으로 목표 건물에 침투하는 대테러 훈련. 순서가 곧 생존이다.'},
+ {t:'대테러 출동 대기',off:1,w:s=>s.b707,d:'국가 행사 기간 내내 즉각 출동 대기다. 언제 호출이 올지 모른다.',c:[{l:'팀과 함께 대기한다',e:{skl:4,rep:3,fat:12}},{l:'교대로 쉬게 한다',e:{ldr:4,men:3,fat:4}}]},
+ {t:'"어디서 근무해?"',off:1,w:s=>s.b707,d:'명절 친척 모임에서 큰아버지가 묻는다. 말할 수 없는 일이다.',c:[{l:'"그냥 경기도 쪽이에요"',e:{men:3}},{l:'웃으며 화제를 돌린다',e:{men:1,ldr:1}}]},
+ {t:'검은 베레 수여식',off:1,w:s=>s.post=='sf'&&!s.flags.beret,d:'특수전 교육을 마친 신병들에게 베레를 씌워 준다. 몇 년 전 나도 저 자리에 서 있었다.',c:[{l:'한 명씩 눈을 맞춘다',e:{ldr:4,men:4},flag:'beret'}]},
+ {t:'과학화전투훈련 (KCTC)',all:1,cat:'tr',mg:'shoot',st:'skl',d:'인제 과학화전투훈련단. 마일즈 장비를 차고 전문 대항군과 교전한다. 먼저 맞히는 쪽이 산다.'},
+ {t:'호국훈련',all:1,cat:'tr',w:s=>[9,10].includes(pmon()),mg:'train',st:'str',d:'가을 대규모 야외 기동훈련. 밤낮 없는 기동에서 페이스를 지켜야 한다.'},
  {t:'작전계획 검토',off:1,d:'상급 부대 작전계획에서 허점을 발견했다.',c:[{l:'정식으로 보고한다',e:{skl:3,rep:2,men:-1}},{l:'조용히 넘어간다',e:{men:1}}]},
  {t:'부대 정밀진단',off:1,d:'상급 부대의 정밀진단(검열)이 잡혔다.',c:[{l:'몇 주 전부터 철저히 준비한다',e:{rep:4,fat:12}},{l:'평소 실력으로 받는다',e:{rep:-1,men:2}}]},
  {t:'상급 지휘관 평가',off:1,r:s=>{const q=(OREQ[s.orank]||{ldr:95}).ldr||60;return s.ldr>=q-5?{d:'상급 지휘관이 부대 운영을 높이 평가했다.',c:[{l:'감사합니다',e:{rep:4,men:2}}]}:{d:'상급 지휘관이 지휘 역량이 부족하다고 지적했다.',c:[{l:'보완하겠습니다',e:{rep:-2,ldr:2}}]}}},
@@ -327,14 +338,34 @@ EV.push(
 
 const CAR={nco:'부사관',off:'장교'};
 const ACTN={nco:{duty:'부대 관리',study:'전문성 교육',bond:'병사 관리'},off:{duty:'지휘·행정',study:'군사학 연구',bond:'부하 소통'}};
-const ENONLY=new Set(['떠넘겨진 일','후임의 고민','분대장 제의','사이버지식정보방','포상휴가','가족 면회']);
+const SRCN={kma:'육사',kma3:'3사',rotc:'학군',bsc:'학사',enl:'병 출신'};
+const srcOf=s=>s.career=='off'?s.cpath:s.career=='nco'?'enl':null;
+const SEV=[
+ {t:'화랑대 총동창회',src:'kma',cd:12,d:'육사 총동창회가 열린다. 기수 선배와 장군들이 한자리에 모인다. 얼굴을 비추면 이름이 남는다.',c:[{l:'참석한다',e:{fat:20,rep:30}},{l:'부대 일이 우선이다',e:{men:2}}]},
+ {t:'기수 선배의 호출',src:'kma',cd:12,d:'같은 중대였던 육사 선배가 저녁을 사겠다며 부른다. 인사 시즌을 앞둔 자리다.',c:[{l:'간다',e:{rep:6,men:-2,fat:5}},{l:'정중히 사양한다',e:{men:2}}]},
+ {t:'모교 생도 강연',src:'kma',cd:24,d:'화랑대에서 생도들에게 야전 경험을 들려 달라는 요청이 왔다.',c:[{l:'후배들 앞에 선다',e:{ldr:3,rep:5,fat:8}},{l:'바빠서 어렵다고 한다',e:{}}]},
+ {t:'"역시 육사라서"',src:'kma',cd:18,d:'회식 자리에서 누군가 "역시 육사라 밀어주네"라고 중얼거린다.',c:[{l:'실력으로 보여준다',e:{skl:4,fat:8}},{l:'못 들은 척한다',e:{men:-2}}]},
+ {t:'충성대 동문회',src:'kma3',cd:12,d:'영천 3사 동문회가 열린다. 같은 길을 걸어온 사람들이라 이야기가 잘 통한다.',c:[{l:'참석한다',e:{fat:15,rep:15,men:5}},{l:'불참한다',e:{men:1}}]},
+ {t:'3사 출신 장군의 멘토링',src:'kma3',cd:24,d:'3사 출신으로 별을 단 선배가 후배 몇 명을 불러 조언해 준다.',c:[{l:'메모하며 듣는다',e:{rep:6,ldr:3,skl:2}}]},
+ {t:'"3사가 거기까지 가겠어?"',src:'kma3',cd:18,d:'진급 이야기 중에 출신을 은근히 깎아내리는 말이 들린다.',c:[{l:'결과로 증명한다',e:{skl:3,ldr:2,fat:8}},{l:'웃어넘긴다',e:{men:-3,rep:2}}]},
+ {t:'ROTC 중앙회 송년회',src:'rotc',cd:12,d:'학군 선후배가 모이는 송년회. 전역한 선배들은 정장, 현역은 군복 차림이다.',c:[{l:'참석한다',e:{fat:15,rep:12,men:6}},{l:'불참한다',e:{men:1}}]},
+ {t:'모교 후보생 지도',src:'rotc',cd:24,d:'모교 학군단에서 후보생 하계훈련 지도를 부탁해 왔다.',c:[{l:'맡는다',e:{ldr:4,rep:3,fat:8}},{l:'사양한다',e:{}}]},
+ {t:'전역한 동기들의 연봉',src:'rotc',cd:18,w:s=>s.nm>=24,d:'동기 단톡방에 대기업 성과급 인증 사진이 올라왔다. 단기복무로 나간 동기들이다.',c:[{l:'잠깐 흔들린다',e:{men:-6}},{l:'그래도 군복이 좋다',e:{men:2,rep:1}}]},
+ {t:'학사장교 동기회',src:'bsc',cd:12,d:'같은 기수 학사장교들이 모인다. 전공도 직업도 제각각이라 이야기가 끝이 없다.',c:[{l:'참석한다',e:{fat:10,rep:10,men:5}},{l:'불참한다',e:{men:1}}]},
+ {t:'전공을 살릴 기회',src:'bsc',cd:18,d:'부대 전산망 문제가 며칠째 안 풀린다. 대학 때 배운 내용으로 풀 수 있을 것 같다.',c:[{l:'직접 해결한다',e:{skl:6,rep:3,fat:6}},{l:'담당자에게 맡긴다',e:{}}]},
+ {t:'형뻘 부하',src:'bsc',cd:24,w:s=>s.orank<=1,d:'늦게 임관하다 보니 소대 부사관이 나보다 나이가 어리지 않다. 서로 어색하다.',c:[{l:'솔직하게 도움을 청한다',e:{ldr:4,rep:2}},{l:'계급대로 대한다',e:{ldr:1,men:-2}}]},
+ {t:'병사 시절 동기 모임',src:'enl',cd:12,d:'같이 전역했을 줄 알았던 병사 시절 동기들이 모인다. 나만 아직 군복이다.',c:[{l:'간다',e:{men:10,fat:10}},{l:'근무라 못 간다',e:{men:-3,rep:2}}]},
+ {t:'옛 분대장과 재회',src:'enl',cd:24,d:'병사 시절 분대장이 예비군 지휘관이 되어 부대에 왔다. "네가 하사라고?"',c:[{l:'반갑게 경례한다',e:{men:6,ldr:2}}]},
+ {t:'"병 출신이라 다르네"',src:'enl',cd:18,d:'병사들이 "이 하사님은 우리 마음을 안다"며 고민을 털어놓는다.',c:[{l:'끝까지 들어준다',e:{ldr:5,fat:5}}]}];
+const ENONLY=new Set(['병기본 평가','체력 측정','떠넘겨진 일','후임의 고민','분대장 제의','사이버지식정보방','포상휴가','가족 면회']);
 const isN=()=>S.career=='nco',isO=()=>S.career=='off',isK=()=>isN()||isO();
 const jo=s=>{const j=(s.charCodeAt(s.length-1)-0xAC00)%28;return j==0||j==8?'로':'으로'};
 const an=a=>(ACTN[S.career]||{})[a.id]||a.n;
 const yr=()=>Math.floor(Math.max(S.nm-1,0)/12)+1;
 const lg=t=>S.log.push({m:isK()?`${CAR[S.career]} ${yr()}년차`:S.career=='cad'?PATH[S.cpath].s:S.m,t});
 const pmon=()=>(2+S.m+(S.nm||0))%12;
-const post=()=>S.kp?S.kp.n:S.orank<2||S.post!='staff'?POSTC[S.orank]:POSTS[S.orank];
+const SFN=2,SFSTR=50,PSF=['특전사 팀장','특전사 팀장','특전사 중대장','특전사 지역대장','특전사 대대장'],P707=['707 팀원','707 팀원','707 팀장','707 지역대장','707 부단장','707특수임무단장'];
+const post=()=>S.b707?P707[Math.min(S.orank,5)]:S.post=='sf'?PSF[Math.min(S.orank,4)]:S.kp?S.kp.n:S.orank<2||S.post!='staff'?POSTC[S.orank]:POSTS[S.orank];
 const KP=[
  [{n:'GOP 수색소대장',a:'front',t:'cmd'},{n:'사관학교 훈육장교',a:'rear',t:'staff'}],
  [{n:'GOP 수색소대장',a:'front',t:'cmd'},{n:'사관학교 훈육장교',a:'rear',t:'staff'}],
@@ -377,6 +408,7 @@ function startOFF(){const P=PATH[S.cpath],M=MOS[S.pend];S.mos=S.pend;
  lg(`${P.s} 출신 소위 임관. ${OMN[S.mos]} 병과, ${UNIT[S.unit].n} 배치.`);cohort();queueSc('off');setTimeout(snap,0);addC('omos',S.mos,OMN[S.mos]+' 병과');addPath(S.cpath);cele('소위 임관!',`${OMN[S.mos]} 병과 · ${UNIT[S.unit].s}`,'big');
  S.phase='plan';newMonth();render()}
 function choosePath(p){
+ if(p=='kma'&&!kmaOpen())return;
  if(p=='war'&&S.title){const t=ACHS.find(a=>a[0]==S.title);if(t)lg(`칭호 「${S.title}」 장착`)}
  if(p=='war'){startWar();render();return}
  if(S.title){const t=ACHS.find(a=>a[0]==S.title);if(t){for(const [k,v] of Object.entries(t[3]))add(k,v);lg(`칭호 「${S.title}」 장착 · ${fx(t[3])}`)}}
@@ -488,9 +520,9 @@ const monB=()=>BETA?0:(L.member?.02:0)+(S.adB?.1:0);
 const oddsOn=()=>true;
 function promoInfo(){if(S.war||S.career=='cad'||['train','mos','path','name','comm'].includes(S.phase))return null;
  const N=isN(),O=isO();
- if(!N&&!O){if(S.rank>=3)return {top:'최고 병 계급 · 전역 심사 대기'};const q=REQ[S.rank],miss=Object.entries(q).filter(([k,v])=>S[k]<v),due=Math.max(DUE[S.rank],S.m+1);
+ if(!N&&!O){if(S.rank>=3)return {top:'최고 병 계급 · 전역 심사 대기'};const q=REQ[S.rank],miss=Object.entries(q).filter(([k,v])=>S[k]<v),due=Math.max(DUE[S.rank]+(S.pd||0),S.m+1);
   return {nx:RK[S.rank+1],p:miss.length?0:1,when:`${due}개월차 심사 · ${due-S.m}개월 후`,miss,parts:[['요건을 채우면 확정 진급',1]]}}
- const ri=O?S.orank:S.nrank;if(ri>=(O?9:3))return {top:O?'최고 계급 · 대장':S.sgm?'부사관의 정점 · 주임원사':'원사 · 주임원사 선발 도전 중'};
+ const ri=O?S.orank:S.nrank;if(O&&S.b707&&ri>=5)return {top:'707특수임무단장 · 이 길의 최고 계급'};if(ri>=(O?9:3))return {top:O?'최고 계급 · 대장':S.sgm?'부사관의 정점 · 주임원사':'원사 · 주임원사 선발 도전 중'};
  const q=(O?OREQ:NREQ)[ri],miss=Object.entries(q).filter(([k,v])=>S[k]<v),needM=Math.max((O?OMIN:NMIN)[ri]-S.gm,O?OSV[ri]*12-S.nm:0,0),toYE=12-(S.nm%12),wait=needM<=toYE?toYE:toYE+Math.ceil((needM-toYE)/12)*12;
  const tl=O&&ri>=2?OTRY[ri]-(S.tries||0):null;
  const mg=miss.length?0:Math.min(...Object.entries(q).map(([k,v])=>S[k]-v)),parts=[['기본 선발률',O?OBASE[ri]:.35],['요건 초과분',O?Math.min(.1,mg/50):mg/20]];
@@ -521,12 +553,12 @@ function render(){
  $('rk').textContent=(S.phase=='path'||S.phase=='name'?'입대 전':rankName().split(' · ')[0])+(L.name?' '+L.name:'');
  $('cal').textContent=S.phase=='path'?`${S.life}회차 인생 · 진로 선택`:K?`${CAR[S.career]} ${Math.floor(S.nm/12)+1}년차 · ${pmon()+1}월 · 계급 ${Math.floor(S.gm/12)}년 ${S.gm%12}개월`:C?`${PATH[S.cpath].n} · ${(PATH[S.cpath].steps[S.cw]||['','임관'])[1]}`:tr?`육군훈련소 · ${Math.min(S.tw,5)}주차`:`${cal(S.m)} · 복무 ${S.m}/18개월`;
  $('who').textContent=`${S.life}회차 인생 · 육군 ${O||C?'장교':N?'부사관':'병사'}`+(O?' · '+PATH[S.cpath].s+' 출신':'')+(S.mos?' · '+mosName():'')+(S.mos&&S.unit?' · '+UNIT[S.unit].s:'')+(O?' · '+post():'')+(S.title?` · 칭호 ${S.title}`:'');
- const rq=O?OREQ[S.orank]:N?NREQ[S.nrank]:null,er=REQ[S.rank]||{},req=q=>Object.entries(q).map(([k,v])=>NM[k]+' '+v).join(', ');
- $('next').textContent=S.phase=='path'?'병사, 육사, 3사, ROTC, 학사장교 중에서 고른다':
-  O?(rq?`다음 진급: ${OR[S.orank+1]} · 계급 ${OMIN[S.orank]/12}년·근속 ${OSV[S.orank]}년 이상 · ${req(rq)}`:'최고 계급 · 대장')+(S.lt?'':' · 장기복무 심사 2년차 말 (주특기·평판 40)'):
+ const rq=O?(S.b707&&S.orank>=5?null:OREQ[S.orank]):N?NREQ[S.nrank]:null,er=REQ[S.rank]||{},req=q=>Object.entries(q).map(([k,v])=>NM[k]+' '+v).join(', ');
+ $('next').textContent=S.phase=='path'?(kmaOpen()?'병사, 3사, ROTC, 학사장교, 육사 중에서 고른다':'병사, 3사, ROTC, 학사장교 중에서 고른다 · 육사는 잠김'):
+  O?(rq?`다음 진급: ${OR[S.orank+1]} · 계급 ${OMIN[S.orank]/12}년·근속 ${OSV[S.orank]}년 이상 · ${req(rq)}`:(S.b707?'707특수임무단장 · 장군 진급 없음':'최고 계급 · 대장'))+(S.b707?' · 707특수임무단':'')+(S.lt?'':' · 장기복무 심사 2년차 말 (주특기·평판 40)'):
   N?(rq?`다음 진급: ${NR[S.nrank+1]} · 계급 ${NMIN[S.nrank]/12}년 이상 · ${req(rq)}`:S.sgm?'부사관의 정점 · 주임원사':'주임원사 선발: 원사 3년, 리더십·평판 92')+(S.lt?'':' · 장기복무 심사 3년차 말 (주특기·평판 55)'):
   C?'생도 과정의 선택으로 병과가 정해진다':
-  tr?(S.tw>5?'수료 · 보직 발표':`수료까지 ${5-S.tw}주 · 선택한 기질로 보직이 정해진다`):S.rank<3?`다음 진급: ${RK[S.rank+1]} (${Math.max(DUE[S.rank],S.m+1)}개월차 심사)`+(Object.keys(er).length?' · '+req(er):''):'최고 병 계급 · 전역 심사 대기';
+  tr?(S.tw>5?'수료 · 보직 발표':`수료까지 ${5-S.tw}주 · 선택한 기질로 보직이 정해진다`):S.rank<3?`다음 진급: ${RK[S.rank+1]} (${Math.max(DUE[S.rank]+(S.pd||0),S.m+1)}개월차 심사${S.pd?` · ${S.pd}개월 누락`:''})`+(Object.keys(er).length?' · '+req(er):''):'최고 병 계급 · 전역 심사 대기';
  if(K){const pi=promoInfo();if(pi&&pi.p!=null)$('next').textContent+=oddsOn()?` · 진급 확률 ${Math.round(pi.p*100)}%`:' · 진급 확률 비공개'}
  if(K)$('next').textContent+=' · '+caps()+(N&&S.nrank<2?` · 근속진급 ${S.nrank?'중사 11년':'하사 5년'}`:'');
  if(S.phase!='path'&&!C)$('cal').textContent+=` · 만 ${age()}세`;
@@ -587,7 +619,8 @@ function advance(){if(S.war)return wAdvance();
  const mm=S.mos&&MOS[S.mos].mon;if(mm)for(const [s,v] of Object.entries(mm))add(s,v);
  const um=S.unit&&UNIT[S.unit].mon;if(um)for(const [s,v] of Object.entries(um))add(s,v);
  if(O&&S.kp){if(S.kp.t=='cmd'){add('ldr',1.5);add('rep',1)}else{add('skl',1.5);add('rep',1)}if(S.kp.a=='front')add('fat',2)}
- if(O&&S.orank>=2){if(S.post=='staff'){add('skl',2);add('rep',1)}else{add('ldr',2);add('fat',3)}}
+ if(O&&(S.b707||S.post=='sf')){add('str',S.b707?2.5:2);add('ldr',1.5);if(S.b707)add('skl',2);add('fat',S.b707?5:4);add('rep',.5)}
+ else if(O&&S.orank>=2){if(S.post=='staff'){add('skl',2);add('rep',1)}else{add('ldr',2);add('fat',3)}}
  let promo=false;
  S.age=(S.age||240)+1;
  if(K){S.nm++;S.gm++;
@@ -597,9 +630,9 @@ function advance(){if(S.war)return wAdvance();
   if([5,11,16].includes(S.m)){add('men',10);add('fat',-30);notes.push('연가를 나눠 정기휴가를 다녀왔다. 멘탈과 피로가 회복됐다.')}}
  if(S.fat>=100){add('str',-6);add('men',-5);S.fat=60;S.flags.hurt=1;notes.push('무리하다 부상을 입었다. 체력이 떨어졌다.')}
  if(S.men<=10){add('rep',-8);S.men=25;S.flags.slip=1;notes.push('멘탈이 무너져 실수가 잦았다. 평판이 떨어졌다.')}
- if(!K&&S.rank<3&&S.m>=DUE[S.rank]){const miss=Object.entries(REQ[S.rank]).filter(([k,v])=>S[k]<v);
+ if(!K&&S.rank<3&&S.m>=DUE[S.rank]+(S.pd||0)){const miss=Object.entries(REQ[S.rank]).filter(([k,v])=>S[k]<v);
   if(miss.length){S.delays++;notes.push(`진급 누락. ${miss.map(([k,v])=>NM[k]+' '+v).join(', ')} 이상이 필요하다. 다음 달 재심사.`)}
-  else{S.rank++;promo=true;S.pt=S.m;queueSc(['','pfc','cpl','sgt'][S.rank]);notes.push(`${RK[S.rank]}${jo(RK[S.rank])} 진급했다!`);cele(`${RK[S.rank]} 진급!`,S.coh&&S.coh.every(c=>c.r<S.rank)?'동기 중 가장 먼저 진급했다':'계급장이 하나 늘었다')}}
+  else{S.rank++;S.pd=0;promo=true;S.pt=S.m;queueSc(['','pfc','cpl','sgt'][S.rank]);notes.push(`${RK[S.rank]}${jo(RK[S.rank])} 진급했다!`);cele(`${RK[S.rank]} 진급!`,S.coh&&S.coh.every(c=>c.r<S.rank)?'동기 중 가장 먼저 진급했다':'계급장이 하나 늘었다')}}
  if(!K&&S.coh){for(const c of S.coh)if(c.r<3&&S.m>=DUE[c.r]+c.dl){if(Math.random()<Math.min(.97,.82*c.p)){c.r++;c.pt=S.m;if(c.r>S.rank)notes.push(`동기 ${c.n}${ga(c.n)} 먼저 ${RK[c.r]}${jo(RK[c.r])} 진급했다.`)}else c.dl++}cohCheck()}
  notes.forEach(lg);
  const diff=keys.map(k=>[k,Math.round(S[k])-Math.round(b[k])]).filter(x=>x[1]);
@@ -608,7 +641,7 @@ function advance(){if(S.war)return wAdvance();
  const rp=RARE.filter(e=>!e.w||e.w(S));
  if(SEASON[pm])S.ev=mkEv(SEASON[pm]);
  else if(Math.random()<.05*(hasT('lucky')?2:1)&&rp.length){const e=rp[Math.floor(Math.random()*rp.length)];S.ev={t:e.t,d:e.d,c:e.c,rare:1};S.flags.rare=1;toast('희귀 이벤트 발생')}
- else{const pool=EV.filter(e=>(O?(e.off||e.all):N?!ENONLY.has(e.t)&&!e.off:!e.nco&&!e.off)&&(!e.w||e.w(S))),e=pool[Math.floor(Math.random()*pool.length)],r=e.r?e.r(S):e;S.ev=e.mg?mkEv(e):{t:e.t,d:r.d,c:[...r.c,...(TOPT[e.t]||[]).filter(([k])=>hasT(k)).map(([k,c])=>({...c,l:`[${TRAITS[k].n}] ${c.l}`}))]}}
+ else{S.evT=S.evT||{};const sp=SEV.filter(e=>e.src==srcOf(S)&&(!e.w||e.w(S))&&!(S.evT[e.t]!=null&&S.nm-S.evT[e.t]<e.cd)),pool=EV.filter(e=>(O?(e.off||e.all):N?!ENONLY.has(e.t)&&!e.off:!e.nco&&!e.off)&&(!e.w||e.w(S))).concat(K?sp:[]),e=pool[Math.floor(Math.random()*pool.length)],r=e.r?e.r(S):e;S.ev=e.mg?mkEv(e):{t:e.t,d:r.d,c:[...r.c,...(TOPT[e.t]||[]).filter(([k])=>hasT(k)).map(([k,c])=>({...c,l:`[${TRAITS[k].n}] ${c.l}`}))],src:e.src};if(e.src)S.evT[e.t]=S.nm}
  S.phase='event';render();
 }
 
@@ -627,6 +660,7 @@ function afterEv(){if(S.war){const ov=S.w.over;S.ev=null;S.res=null;S.mgr=null;i
  else S.phase=S.m>=18?'end':'plan';
  if(S.phase=='plan')newMonth();render()}
 const ACHS=[
+ ['특전사','특수전 보직을 2회 완수한다',null,{str:8,ldr:5,men:5}],['707특수임무단','707특수임무단으로 전직한다',null,{str:10,skl:8,ldr:5,men:5}],['그림자 전사','707특수임무단장(대령)으로 전역한다',s=>s.b707&&s.orank>=5&&s.phase=='done',{str:12,skl:10,ldr:10,rep:8,men:8}],
  ['첫 진급','일병으로 진급한다',s=>s.rank>=1,{men:5}],['병장','병장까지 진급한다',s=>s.rank>=3,{ldr:3}],
  ['특등사수','사격에서 특급을 받는다',null,{skl:4}],['특급전사','특급전사 도전에서 특급을 받는다',null,{str:4}],
  ['분대장','분대장 직책을 맡는다',null,{ldr:4}],['하사 임관','부사관으로 임관한다',s=>s.career=='nco',{skl:3}],
@@ -646,6 +680,7 @@ const KPN=new Set(KP.flat().map(k=>k.n)).size;
 function ach(a){if(!S.ach.includes(a))S.ach.push(a);if(!L.ach.includes(a)){L.ach.push(a);saveL();toast(`업적 해금 · ${a}`)}}
 function checkAch(){for(const [n,,f] of ACHS)if(f&&!S.ach.includes(n)&&f(S))ach(n)}
 function addC(k,v,lab){const a=L.cdx[k];if(!a.includes(v)){a.push(v);saveL();toast(`도감 등록 · ${lab}`)}}
+const KMAQ=['kma3','rotc','bsc'],kmaOpen=()=>KMAQ.every(p=>L.maj&&L.maj[p]);
 const addPath=p=>{if(!L.paths.includes(p)){L.paths.push(p);saveL()}};
 function buzz(p){if(window.Native&&window.Native.isNative){Native.haptic();return}try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 let PQ=[],pT=0;
@@ -812,6 +847,7 @@ const ENDS={
  e_basic:['예비역 병장','부대 정문을 나서는 순간, 공기 맛이 다르다. 18개월 동안 그렇게 기다린 날인데 막상 뒤를 돌아보게 된다. 집에 가는 버스에서 엄마에게 문자를 보냈다. "나 오늘 저녁 고기."'],
  e_bro:['전우','정문 앞에서 {rv가} 기다리고 있었다. "야, 국밥 먹으러 가자." 18개월을 같이 버틴 사람과 먹는 첫 국밥은 생각보다 훨씬 맛있었다.'],
  e_senior:['맞선임의 마중','정문 밖, 사복 입은 박태식이 손을 흔든다. "전역 축하한다. 이제 선임 아니고 형이다." 그날 밤 형이 사 준 고기는 PX 냉동보다 조금 더 맛있었다.'],
+ e_707:['그림자 전사','전역식 사진은 한 장도 남기지 않았다. 부대 이름도 얼굴도 공개된 적 없는 세월이었다. 마지막 날, 단원들이 말없이 검은 베레를 벗어 경례했다. 별은 없다. 그래도 누군가는 오늘 밤도 편히 잔다.'],
  e_short:['사회로','의무복무를 마치고 군복을 벗었다. 이력서 경력란에 "{rank} 전역"이라고 쓰는데 생각보다 뿌듯하다. 면접관이 묻는다. "리더십 경험 있으세요?" 나는 웃었다.'],
  e_pillar:['부대의 기둥','{rank} 계급장을 반납하는 날, 연병장에 후배 부사관들이 줄지어 섰다. 관물대 각도 못 잡던 이병이 부대의 기둥이 되어 떠난다.'],
  e_mentor:['행보관의 편지','전역 신고를 마치자 편지가 한 통 와 있었다. 예비역 원사 최강철. "잔소리할 사람이 없어서 심심하다. 고생 많았다, {me}." 짧은 편지를 몇 번이나 다시 읽었다.'],
@@ -827,7 +863,7 @@ const ENDS={
  e_true:['꿈에서 깨다','알람이 울린다. 눈을 떴다. 낯익은 천장, 내 방이다. 휴대폰에 문자가 와 있다. "[예비군] 금일 동원훈련 입소일입니다." ...나는 웃었다. 이번엔 미련 없이 다녀올 수 있을 것 같다.']};
 function endingFor(){if(S.flags.nm)return 'e_nightmare';const N=isN(),O=isO(),top=S.coh&&S.coh.every(c=>c.r<=myR());
  if(!L.trueEnd&&((O&&S.orank==9)||L.paths.length>=5))return 'e_true';
- if(O){if(!S.lt)return 'e_short';if(S.orank==9)return 'e_four';if(AF('cc')>=30&&S.orank>=3)return 'e_cc';if(AF('rv')>=30&&top&&S.orank>=3)return 'e_rival';if(S.orank>=6)return 'e_star';if(S.orank>=3)return 'e_field';return 'e_short'}
+ if(O){if(!S.lt)return 'e_short';if(S.b707)return 'e_707';if(S.orank==9)return 'e_four';if(AF('cc')>=30&&S.orank>=3)return 'e_cc';if(AF('rv')>=30&&top&&S.orank>=3)return 'e_rival';if(S.orank>=6)return 'e_star';if(S.orank>=3)return 'e_field';return 'e_short'}
  if(N){if(!S.lt)return 'e_short';if(AF('hb')>=30)return 'e_mentor';if(AF('rv')>=30&&top)return 'e_rival';return S.nrank>=2?'e_pillar':'e_short'}
  return AF('rv')>=30?'e_bro':AF('sr')>=30?'e_senior':'e_basic'}
 function qPromo(O){if(O){const m={2:'off2',4:'off3',6:'gen'}[S.orank];if(m)queueSc(m)}else{const m={1:'nco2',2:'nco3'}[S.nrank];if(m)queueSc(m)}}
@@ -910,23 +946,28 @@ const RARE=[
 const GN=['불합격','합격','우수','특급'],MGN={shoot:'사격',skill:'절차 수행',train:'타이밍'};
 const RES={shoot:[{skl:-1,rep:-2,men:-2},{skl:1},{skl:2,rep:2},{skl:3,rep:5,men:3}],skill:[{rep:-2,men:-2},{skl:2},{skl:3,rep:2},{skl:4,rep:4,men:2}],train:[{men:-3,fat:10},{str:2,fat:10},{str:3,ldr:1,fat:12},{str:4,ldr:2,rep:3,fat:12}]};
 const SKL={adm:['기안','결재','보고','확인'],cook:['재료','조리','배식','위생'],drv:['점검','시동','운행','정차'],inf:['장전','조준','격발','엄폐'],art:['제원','장전','방열','사격'],sig:['주파수','암호','송신','수신'],mnt:['분해','점검','교체','조립'],med:['기도','호흡','지혈','후송'],rec:['관측','은폐','이동','보고'],eng:['측량','자재','구축','점검']};
-const mkEv=e=>({t:e.t,d:e.d,mg:e.mg,st:e.st,a:e.a,res:e.res||RES[e.mg],c:[{l:'도전',mg:1},{l:'랜덤',rand:1}]});
+const effRes=(e,g)=>{const r=e.res[g];return e.cat!='tr'?r:g?{...r,rep:(r.rep||0)+[0,2,3,4][g]}:Object.fromEntries(Object.entries(r).filter(([k])=>k=='fat'))};
+const catHint=c=>c=='tr'?'합격 이상이면 능력치와 평판이 오르고 진급 실적이 쌓인다 · 불합격해도 불이익 없음':'불합격하면 진급 확률이 떨어진다'+(S.career=='enl'&&(S.rank==1||S.rank==2)?` · 병사는 ${RK[S.rank+1]} 진급이 ${S.rank==1?2:1}개월 늦어진다`:'');
+const mkEv=e=>({t:e.t,d:e.d,mg:e.mg,st:e.st,a:e.a,cat:e.cat,steps:e.steps,res:e.res||RES[e.mg],c:[{l:'도전',mg:1},{l:'랜덤',rand:1}]});
 const mgD=()=>Math.max(0,Math.min(1,(S[S.ev.st]-10)/90-Math.max(0,S.fat-50)/200-(S.war?.3:0)));
 const gOf=v=>v>=85?3:v>=65?2:v>=45?1:0;
 const rollV=()=>S[S.ev.st]*.8-Math.max(0,S.fat-50)*.2;
 const rollG=()=>gOf(rollV()+Math.random()*35);
-function gradeEv(g,how,x){const e=S.ev,crit=g==3&&Math.random()<.15*(hasT('lucky')?2:1),r=crit?Object.fromEntries(Object.entries(e.res[g]).map(([k,v])=>[k,v>0&&k!='fat'?v*2:v])):e.res[g];
+function gradeEv(g,how,x){const e=S.ev,crit=g==3&&Math.random()<.15*(hasT('lucky')?2:1);
+ const r0=effRes(e,g);
+ const r=crit?Object.fromEntries(Object.entries(r0).map(([k,v])=>[k,v>0&&k!='fat'?v*2:v])):r0;
  for(const [k,v] of Object.entries(r))add(k,v);
  if(hasT('comp')){if(g>=2)add('rep',2);if(g==0)add('men',-3)}
- S.perf=(S.perf||0)+[-1,1,2,3][g]+(crit?1:0);
+ const pv=(e.cat=='tr'?[0,2,3,4]:e.cat=='ev'?[-3,1,2,3]:[-1,1,2,3])[g]+(crit?1:0);S.perf=(S.perf||0)+pv;
+ let pd=0;if(e.cat=='ev'&&g==0&&S.career=='enl'&&(S.rank==1||S.rank==2)){pd=S.rank==1?2:1;S.pd=(S.pd||0)+pd}
  if(g>=2){S.st=(S.st||0)+1;S.maxSt=Math.max(S.maxSt||0,S.st)}else S.st=0;
  const sb=S.st>=3?Math.min(3,S.st-2):0;if(sb)add('rep',sb);
  if(crit)S.flags.crit=1;
  if(how=='도전'&&g==3){if(e.mg=='skill')S.flags.sk3=1;if(e.mg=='train')S.flags.tr3=1}
  if(x&&x.pts>=95)S.flags.sh95=1;
  const na=g==3&&e.a&&!S.ach.includes(e.a);if(g==3&&e.a)ach(e.a);
- lg(`${e.t}: ${GN[g]}${crit?' · 대성공':''} (${how})`+(na?` · 업적 ${e.a}`:''));
- S.mgr={g,how,na,crit,r,st:S.st,sb};S.phase='mgr';render();
+ lg(`${e.t}: ${GN[g]}${crit?' · 대성공':''} (${how})`+(na?` · 업적 ${e.a}`:'')+(pd?` · 진급 ${pd}개월 누락`:''));
+ S.mgr={g,how,na,crit,r,st:S.st,sb,pv,pd};S.phase='mgr';render();
  if(crit)cele('대성공!',`${e.t} · 보상 2배`,'big');else if(g==3)cele('특급!',e.t);else{sfx(g>=2?'good':'bad');if(S.st>=3)toast(`연속 우수 ${S.st}회!`)}}
 let MG=null;
 function mgDone(g,x){MG=null;if(S.phase=='mg')gradeEv(g,'도전',x)}
@@ -949,7 +990,7 @@ function shoot(box,d){
   if(shots>=10)setTimeout(()=>{stop();mgDone(pts>=80?3:pts>=60?2:pts>=40?1:0,{pts})},700)};
  $('fire').onclick=fire;cv.onpointerdown=fire;return {stop}}
 function skill(box,d){
- const lab=SKL[S.mos]||SKL.inf;
+ const lab=S.ev.steps||SKL[S.mos]||SKL.inf;
  box.innerHTML=`<p class="hint" id="mgs">절차를 먼저 보여 준다</p><div class="sg">${lab.map((l,i)=>`<button class="sb" data-q="${i}">${l}</button>`).join('')}</div>`;
  const bs=[...box.querySelectorAll('.sb')],fl=(i,on)=>bs[i].classList.toggle('on',on),tm=[],lens=[3,4,5].map(n=>n+(d<.35?1:0)),dur=280+520*d;
  let round=0,pass=0,seq=[],inp=[],busy=true,alive=true;
@@ -977,7 +1018,7 @@ function train(box,d){
  $('fire').onclick=tap;cv.onpointerdown=tap;return {stop}}
 
 function yearReview(){const y=S.nm/12,O=isO(),notes=[];S.yr0f=0;let forced=false,reason='',pr=0;
- const ri=O?S.orank:S.nrank,top=O?9:3,mins=O?OMIN:NMIN,reqs=O?OREQ:NREQ,names=O?OR:NR;
+ const ri=O?S.orank:S.nrank,top=O?(S.b707?5:9):3,mins=O?OMIN:NMIN,reqs=O?OREQ:NREQ,names=O?OR:NR;
  if(O&&ri<top&&S.gm>=mins[ri]&&S.nm>=OSV[ri]*12&&(S.tries||0)>=OTRY[ri]){if(!S.passed){S.passed=1;notes.push(`${names[ri+1]} 진급 기회(${OTRY[ri]}회)를 모두 놓쳤다. 이제 정년까지 ${names[ri]}${jo(names[ri])} 복무한다.`)}}
  else if(ri<top&&S.gm>=mins[ri]&&(!O||S.nm>=OSV[ri]*12)){const q=reqs[ri],miss=Object.entries(q).filter(([k,v])=>S[k]<v),nx=names[ri+1],tn=O&&ri>=2?(TRYN[S.tries||0]||'')+' ':'';if(O&&ri>=2)S.tries=(S.tries||0)+1;
   if(miss.length)notes.push(`${nx} ${tn}진급 심사 대상이지만 ${miss.map(([k,v])=>NM[k]+' '+v).join(', ')} 이상이 필요해 이번엔 어렵다.`);
@@ -1001,15 +1042,22 @@ function yearReview(){const y=S.nm/12,O=isO(),notes=[];S.yr0f=0;let forced=false
   else if(!O&&((c.r==0&&c.gm>=60)||(c.r==1&&c.gm>=132))){c.r++;c.gm=0;c.pt=S.nm}
   if(a>=(O?OAGE[c.r]:NAGE[c.r])){c.out=1;notes.push(`동기 ${c.n}${ga(c.n)} ${names[c.r]}${jo(names[c.r])} 전역했다.`)}}cohCheck()}
  if(!notes.length)notes.push('특별한 인사 변동 없이 한 해가 지났다.');
- if(!forced){const top2=O?S.orank<9:S.nrank<3,soon=O?(a+1>=OAGE[S.orank]||(OSVC[S.orank]&&y+1>=OSVC[S.orank])||(OGC[S.orank]&&S.gm+12>=OGC[S.orank])):a+1>=NAGE[S.nrank];
+ if(!forced){const top2=O?S.orank<(S.b707?5:9):S.nrank<3,soon=O?(a+1>=OAGE[S.orank]||(OSVC[S.orank]&&y+1>=OSVC[S.orank])||(OGC[S.orank]&&S.gm+12>=OGC[S.orank])):a+1>=NAGE[S.nrank];
   if(soon&&top2){const nx=O?OR[S.orank+1]:NR[S.nrank+1];notes.push(`내년 말까지 ${nx}${jo(nx)} 진급하지 못하면 정년으로 전역한다.`)}}
  const rot=O&&y%2==0;
  if(rot&&S.kp){S.keyDone=(S.keyDone||0)+1;S.perf=(S.perf||0)+4;notes.push(`${S.kp.n} 임기 2년을 마쳤다. 주요직책 경력 ${S.keyDone}회.`);lg(`${S.kp.n} 임기 완료.`);S.kp=null}
+ if(rot&&S.post=='sf'&&!S.b707){S.sf=(S.sf||0)+1;S.perf=(S.perf||0)+3;notes.push(`특수전 보직 ${S.sf}회차 임무를 마쳤다.`);lg(`특수전 보직 ${S.sf}회차 완수.`);if(S.sf>=SFN&&!S.ach.includes('특전사')){ach('특전사');notes.push('특전사 칭호를 얻었다. 707특수임무단 전직 자격이 생겼다.');cele('특전사','검은 베레의 자격','big')}}
  S.yr={y,notes,forced,reason,rot,failed:S.yr0f&&!!S.snap};S.adB=0}
 function tryKey(i){const k=KP[S.orank][i],p=kpP(k);
  if(Math.random()<p){S.kp=k;S.unit=k.a;S.post=k.t;lg(`주요직책 임명: ${k.n} (${UNIT[k.a].s})`);addC('kp',k.n,k.n);cele(k.n,'주요직책 임명',S.orank>=6?'big':'');if(k.n=='육군참모총장')ach('육군참모총장');S.phase='plan';newMonth();snap()}
  else{S.yr.tried=1;S.yr.msg=`${k.n} 임명 심사에서 다른 후보가 선발됐다. 일반 보직으로 이동한다.`}
  render()}
+function sfBtns(){let b='';const sf=S.sf||0,el=S.orank>=1&&S.orank<=4;
+ if(el){const ok=S.str>=SFSTR;b+=`<button class="pick sf" data-yr="sf" ${ok?'':'disabled'}>특수전사령부 지원 · ${PSF[S.orank]}<small>${ok?'2년 임무 · 매달 체력·리더십 크게 상승, 피로 많음':`체력 ${SFSTR} 이상 필요 (현재 ${Math.round(S.str)})`} · 특수전 경력 ${sf}/${SFN}회${sf>=SFN?' · 특전사 ✓':''}</small></button>`}
+ if(S.ach.includes('특전사')&&S.orank>=2&&S.orank<=4)b+=`<button class="pick wr" data-yr="j707">707특수임무단 전직<small>되돌릴 수 없다 · 장군 진급 불가 (대령이 끝) · 대신 다음 인생에 쓸 강력한 칭호를 얻는다</small></button>`;
+ return b}
+function goSF(){S.post='sf';S.kp=null;S.unit='rear';lg(`특수전사령부 전입: ${post()}`);toast('특수전사령부 전입');S.phase='plan';newMonth();snap();render()}
+function join707(){S.b707=1;S.post='707';S.kp=null;S.unit='rear';ach('707특수임무단');lg('707특수임무단으로 전직했다. 별 대신 그림자의 길을 택했다.');cele('707특수임무단 전직','대테러 특수임무부대','big');S.phase='plan';newMonth();snap();render()}
 function rotNormal(t){S.post=t;if(early()){S.unit=opp();lg(`전출: ${UNIT[S.unit].s} 지역 ${post()}`)}S.phase='plan';newMonth();snap();render()}
 
 function ff(){let n=0;while(n++<20){if(S.phase=='plan'){autoFill();advance()}else if(S.phase=='event')pick(S.ev.mg?1:0);else if(S.phase=='mgr')afterEv();else break}}
@@ -1027,6 +1075,7 @@ function retire(title,txt){
  if(N)br.push(['부사관 계급 '+NR[S.nrank],[2,4,7,11][S.nrank]],['부사관 복무 '+Math.floor(S.nm/12)+'년',Math.floor(S.nm/12)]);
  if(O)br.push(['장교 계급 '+OR[S.orank],[2,3,4,6,8,11,16,20,25,32][S.orank]],['장교 복무 '+Math.floor(S.nm/12)+'년',Math.floor(S.nm/12)]);
  const pts=br.reduce((a,x)=>a+x[1],0),sc=score();
+ if(O&&!S.war&&S.cpath!='kma'&&S.orank>=3){const was=kmaOpen();L.maj=L.maj||{};L.maj[S.cpath]=1;if(!was&&kmaOpen())setTimeout(()=>{note('육군사관학교 해금','다음 인생부터 육사 출신으로 시작할 수 있다',3);cele('육사 해금!','세 출신 모두 소령 이상 전역','big')},600)}
  if(S.coh&&S.coh.every(c=>c.r<=myR()))S.flags.top1=1;if(title.includes('연령 정년'))S.flags.ageRet=1;
  L.total+=pts;L.lives=S.life;L.officer=true;
  if(!L.best||sc>L.best.s)L.best={s:sc,t:rankName(),life:S.life};
@@ -1036,7 +1085,7 @@ function retire(title,txt){
 
 const dLab=()=>{const d=mgD();return d>.66?'쉬움':d>.33?'보통':'어려움'};
 function mgBtns(){const e=S.ev,v=S[e.st];
- return `<button class="pick" data-c="0">도전 · ${MGN[e.mg]} 미니게임<small>난이도 ${dLab()} · ${NM[e.st]} ${Math.round(v)}${S.fat>50?`, 피로 ${Math.round(S.fat)}`:''} 반영</small></button><button class="pick" data-c="1">랜덤 · 능력치 판정<small>${NM[e.st]} 기준 · 예상 ${GN[gOf(rollV()+17.5)]} 전후</small></button><p class="hint">${[3,2,1,0].map(g=>`${GN[g]}: ${fx(e.res[g])}`).join(' / ')}${e.a?` · 특급이면 업적 ${e.a}`:''}</p>`}
+ return `<button class="pick" data-c="0">도전 · ${MGN[e.mg]} 미니게임<small>난이도 ${dLab()} · ${NM[e.st]} ${Math.round(v)}${S.fat>50?`, 피로 ${Math.round(S.fat)}`:''} 반영</small></button><button class="pick" data-c="1">랜덤 · 능력치 판정<small>${NM[e.st]} 기준 · 예상 ${GN[gOf(rollV()+17.5)]} 전후</small></button><p class="hint">${[3,2,1,0].map(g=>`${GN[g]}: ${fx(effRes(e,g))||'변화 없음'}`).join(' / ')}${e.a?` · 특급이면 업적 ${e.a}`:''}</p>`}
 function modal(){
  const m=$('modal');
  if(S.phase!='mg'&&MG){MG.stop();MG=null}
@@ -1050,7 +1099,7 @@ function modal(){
  else if(S.phase=='path'){
   h=`<p class="sub">${S.life}회차 인생 · 계승 보너스 +${bonus()}</p><h2>어떤 길로 군에 들어갈까?</h2><p class="note">이번 생의 성격: ${tNames()}</p>
   <p class="hint">칭호 장착 · 시작 보너스 (하나만)</p><div class="achs">${L.ach.length?L.ach.map(n=>`<button class="ac on${S.title==n?' sel':''}" data-ttl="${n}">${n}</button>`).join(''):'<span class="hint">아직 해금한 업적이 없다</span>'}</div>${S.title?`<p class="note">「${S.title}」 시작 보너스: ${fx(ACHS.find(a=>a[0]==S.title)[3])}</p>`:''}
-  <div class="ch">${L.nightmare?'<button class="pick wr" data-path="war">전시 모드 (하드)<small>사단장으로 12주 동안 방어선을 지킨다. 자동 선택 없음, 미니게임 난이도 상승.</small></button>':''}<button class="pick" data-path="enl">병사로 입대<small>훈련소부터 시작. 병장 후 부사관 임관 가능.</small></button>${Object.entries(PATH).map(([k,P])=>`<button class="pick" data-path="${k}">${P.n}<small>${P.d} 시작 보너스 ${fx(P.b)}</small></button>`).join('')}</div>`}
+  <div class="ch">${L.nightmare?'<button class="pick wr" data-path="war">전시 모드 (하드)<small>사단장으로 12주 동안 방어선을 지킨다. 자동 선택 없음, 미니게임 난이도 상승.</small></button>':''}<button class="pick" data-path="enl">병사로 입대<small>훈련소부터 시작. 병장 후 부사관 임관 가능.</small></button>${Object.entries(PATH).filter(([k])=>k!='kma').map(([k,P])=>`<button class="pick" data-path="${k}">${P.n}<small>${P.d} 시작 보너스 ${fx(P.b)}${L.maj&&L.maj[k]?' · ✓ 소령 이상 전역':''}</small></button>`).join('')}${kmaOpen()?`<button class="pick" data-path="kma">${PATH.kma.n}<small>${PATH.kma.d} 시작 보너스 ${fx(PATH.kma.b)}</small></button>`:`<button class="pick" disabled>🔒 ${PATH.kma.n}<small>해금 조건: 3사·학군·학사 출신으로 각각 소령 이상 전역 · ${KMAQ.map(p=>`${PATH[p].s} ${L.maj&&L.maj[p]?'✓':'✗'}`).join(' ')}</small></button>`}</div>`}
  else if(S.phase=='train'){const w=TRAIN[S.tw];
   h=`<p class="sub">육군훈련소 · 훈련병</p><h2>${w.t}</h2>${S.tw==0?`<p class="note">타고난 성격: ${tNames()}</p>`:''}<p>${w.d}</p>${opts(w.c,'t')}<p class="hint">선택이 어떤 기질로 쌓이는지는 수료식에서 공개됩니다.</p>`}
  else if(S.phase=='cadet'){const P=PATH[S.cpath],st=P.steps[S.cw],C=CADET[st[0]];
@@ -1061,11 +1110,11 @@ function modal(){
   <div class="ch"><button class="pick" ${c?'data-comm':'data-unit'}>${c?'소위 임관':'자대로 출발'}<small>${c?'소대장으로 부임한다':'이병 생활이 시작된다'}</small></button></div>`}
  else if(S.phase=='event'){const r=S.res;
   h=`<p class="sub">${r.head}</p><h2>${r.title}</h2>${r.say?`<div class="sayr"><span>${avatar()}</span><p>“${r.say}”</p></div>`:''}<div>${r.diff.map(([k,v],i)=>{const good=(k=='fat'||k=='enemy')?v<0:v>0;return `<span class="chip ci ${good?'up':'dn'}" style="animation-delay:${i*60}ms">${NM[k]} ${v>0?'+':''}${v}</span>`}).join('')||'<span class="hint">변화 없음</span>'}</div>${r.notes.slice(0,2).map(n=>`<p class="note">${n}</p>`).join('')}${r.notes.length>2?`<p class="hint">외 ${r.notes.length-2}건은 수양록에 기록됨</p>`:''}
-  <div class="ev${S.ev.rare?' rare':''}">${S.ev.rare?'<p class="tag">희귀 이벤트</p>':''}<h3>${S.ev.t}</h3><p>${S.ev.d}</p><div class="ch">${S.ev.mg?mgBtns():S.ev.c.map((c,i)=>`<button class="pick" data-c="${i}">${c.l}<small>${fx(c.e)}</small></button>`).join('')}</div></div>`}
+  <div class="ev${S.ev.rare?' rare':''}">${S.ev.rare?'<p class="tag">희귀 이벤트</p>':''}${S.ev.src?`<p class="tag csrc">출신 · ${SRCN[S.ev.src]}</p>`:''}${S.ev.cat?`<p class="tag c${S.ev.cat}">${S.ev.cat=='tr'?'훈련':'측정 평가'}</p>`:''}<h3>${S.ev.t}</h3><p>${S.ev.d}</p>${S.ev.cat?`<p class="hint">${catHint(S.ev.cat)}</p>`:''}<div class="ch">${S.ev.mg?mgBtns():S.ev.c.map((c,i)=>`<button class="pick" data-c="${i}">${c.l}<small>${fx(c.e)}</small></button>`).join('')}</div></div>`}
  else if(S.phase=='mg'){const e=S.ev;
   h=`<p class="sub">도전 · ${MGN[e.mg]} 미니게임 · 난이도 ${dLab()}</p><h2>${e.t}</h2><div id="mgz"></div>`}
  else if(S.phase=='mgr'){const e=S.ev,R=S.mgr,r=e.res[R.g];
-  const r2=R.r||r;h=`<p class="sub">${e.t} · ${R.how}</p><h2 class="g${R.g}">${GN[R.g]}${R.crit?' · 대성공':''}</h2>${R.crit?'<p class="note">대성공! 보상이 2배가 됐다.</p>':''}${R.st>=2?`<p class="streak">연속 우수 이상 ${R.st}회${R.sb?` · 평판 보너스 +${R.sb}`:''}</p>`:''}<div>${Object.entries(r2).map(([k,v])=>{const good=(k=='fat'||k=='enemy')?v<0:v>0;return `<span class="chip ${good?'up':'dn'}">${NM[k]} ${v>0?'+':''}${v}</span>`}).join('')}</div>${R.na?`<p class="note">업적 달성: ${e.a}</p>`:''}<div class="ch"><button class="pick" data-mgok>확인</button></div>`}
+  const r2=R.r||r;h=`<p class="sub">${e.t} · ${R.how}</p><h2 class="g${R.g}">${GN[R.g]}${R.crit?' · 대성공':''}</h2>${R.crit?'<p class="note">대성공! 보상이 2배가 됐다.</p>':''}${R.st>=2?`<p class="streak">연속 우수 이상 ${R.st}회${R.sb?` · 평판 보너스 +${R.sb}`:''}</p>`:''}<div>${Object.entries(r2).map(([k,v])=>{const good=(k=='fat'||k=='enemy')?v<0:v>0;return `<span class="chip ${good?'up':'dn'}">${NM[k]} ${v>0?'+':''}${v}</span>`}).join('')}</div>${R.pd?`<p class="note bad">진급 누락 · ${RK[S.rank+1]} 진급 심사가 ${R.pd}개월 늦어졌다</p>`:''}${isK()&&e.cat&&R.pv?`<p class="note${R.pv<0?' bad':''}">진급 실적 ${R.pv>0?'+':''}${R.pv} · 진급 확률 ${R.pv>0?'상승':'하락'}</p>`:''}${R.na?`<p class="note">업적 달성: ${e.a}</p>`:''}<div class="ch"><button class="pick" data-mgok>확인</button></div>`}
  else if(S.phase=='end'){const ok=ncoOk();
   h=`<p class="sub">복무 18개월 완료</p><h2>전역 심사</h2><p>부사관(하사) 임관 요건</p><ul class="req"><li class="${S.rank==3?'up':'dn'}">${S.rank==3?'충족':'미달'} · 계급 병장</li>${Object.entries(NCO).map(([k,v0])=>{const v=v0-(AF('hb')>=30?5:0),p=S[k]>=v;return `<li class="${p?'up':'dn'}">${p?'충족':'미달'} · ${NM[k]} ${Math.round(S[k])} / ${v}</li>`}).join('')}</ul>
   <div class="ch"><button class="pick" data-end="nco" ${ok?'':'disabled'}>하사 임관<small>${ok?'현역부사관 지원 · 부사관학교 양성교육 후 임관':'요건 미달'}</small></button><button class="pick" data-end="out">만기 전역<small>${S.life}회차 인생을 마친다</small></button></div>`}
@@ -1074,11 +1123,12 @@ function modal(){
   const out=`<button class="pick" data-yr="out" ${can?'':'disabled'}>${Y.forced?Y.reason:'전역 신청'}<small>${Y.forced?'더 이상 복무할 수 없다':can?'여기서 군 생활을 마친다':`의무복무 ${ob}년 중 ${Y.y}년 · ${ob-Y.y}년 남음`}</small></button>`;
   let body;
   if(Y.forced)body=out;
+  else if(O&&Y.rot&&S.b707){body=`<div class="ev"><p class="tag csf">707특수임무단</p><h3>임무 교대 시기</h3><p>현재 ${post()}. 707에 남는 한 장군이 될 수는 없다. 대신 이 길의 끝에서만 얻을 수 있는 것이 있다.</p></div><div class="ch"><button class="pick" data-yr="k707">707 잔류<small>${post()} · 매달 체력·주특기·리더십 크게 상승, 피로 많음</small></button>${out}</div>`}
   else if(O&&Y.rot){const e=early(),to=e?opp():S.unit,kn=S.keyDone||0;
    body=`<div class="ev"><h3>보직 이동 시기</h3><p>현재 ${UNIT[S.unit].s} · ${post()}. ${e?`초급 장교는 2년마다 전방과 후방을 순환한다. 일반 보직이면 ${UNIT[to].s}으로 간다.`:'일반 보직이면 지금 지역에 남는다.'} 주요직책에 임명되면 그 자리에서 2년간 근무한다.</p>
    <p class="hint">주요직책 경력 ${kn}회 · 임명 확률 +${kn*8}% · 진급 확률 +${Math.min(5,kn)}%</p>${Y.msg?`<p class="note">${Y.msg}</p>`:''}</div>
    <div class="ch">${Y.tried?'':KP[S.orank].map((k,i)=>`<button class="pick" data-kp="${i}">${k.n} 도전<small>${UNIT[k.a].s} · ${k.t=='cmd'?'지휘':'참모'} · 임명 확률 ${Math.round(kpP(k)*100)}% · 임기 중 ${k.t=='cmd'?'리더십':'주특기'}·평판 추가 상승</small></button>`).join('')}
-   <button class="pick" data-yr="cmd">일반 보직 · 지휘<small>${UNIT[to].s} · ${POSTC[S.orank]} · 매달 리더십 상승, 피로 증가</small></button><button class="pick" data-yr="staff">일반 보직 · 참모<small>${UNIT[to].s} · ${POSTS[S.orank]} · 매달 주특기·평판 상승</small></button>${out}</div>`}
+   ${sfBtns()}<button class="pick" data-yr="cmd">일반 보직 · 지휘<small>${UNIT[to].s} · ${POSTC[S.orank]} · 매달 리더십 상승, 피로 증가</small></button><button class="pick" data-yr="staff">일반 보직 · 참모<small>${UNIT[to].s} · ${POSTS[S.orank]} · 매달 주특기·평판 상승</small></button>${out}</div>`}
   else body=`<button class="pick" data-yr="stay">계속 복무<small>${O?'현 보직에서 2년차 근무를 이어간다':Y.y+1+'년차로 넘어간다'}</small></button>${out}`;
   h=`<p class="sub">${car} ${Y.y}년차 연말</p><h2>연말 인사 심사</h2>${Y.notes.map(n=>`<p class="note">${n}</p>`).join('')}
   <p>현재 ${rankName()}${O?' · '+post()+' · '+UNIT[S.unit].s:''} · 계급 ${Math.floor(S.gm/12)}년 ${S.gm%12}개월 · 만 ${age()}세 · ${caps()}${S.lt?'':' · 단기복무'}</p>
@@ -1114,6 +1164,9 @@ function act(b){const d=b.dataset;
  else if(d.yr){const Y=S.yr;
   if(d.yr=='out'){const rn=rankName().split(' · ')[0];retire(`${rn} ${Y.forced?Y.reason:'전역'}`,Y.forced?`${CAR[S.career]} ${Y.y}년 복무를 마치고 ${Y.reason}했다.`:`${CAR[S.career]} ${Y.y}년 복무를 마치고 스스로 전역을 신청했다.`)}
   else if(d.yr=='stay'){S.phase='plan';newMonth();snap();render()}
+  else if(d.yr=='sf')goSF();
+  else if(d.yr=='j707')join707();
+  else if(d.yr=='k707'){S.phase='plan';newMonth();snap();render()}
   else if(d.yr=='rew')adWatch('진급 재도전',()=>rewind());
   else rotNormal(d.yr)}
  else if(d.kp!=null)tryKey(+d.kp);
@@ -1136,6 +1189,7 @@ function act(b){const d=b.dataset;
  else if(b.id=='mbtn'&&window.Native&&window.Native.isNative&&window.Native.iap){Native.buyMember().then(ok=>{if(ok){L.member=true;saveL();note('멤버십 가입 완료','계산 근거 공개 + 상시 +2%p',2)}render()}).catch(()=>note('결제가 취소됐거나 실패했다','',0))}
  else if(b.id=='rstbtn'){if(window.Native&&window.Native.isNative)Native.isMember(true).then(m=>{L.member=m;saveL();note(m?'구매를 복원했다':'복원할 구매 내역이 없다','',0);render()})}
  else if(b.id=='mbtn'||b.id=='mtog'){L.member=!L.member;saveL();note(L.member?'멤버십 가입 (모의)':'멤버십 해지 (모의)',L.member?'계산 근거 공개 + 상시 +2%p':'',0);render()}
+ else if(b.id=='devkma'){L.officer=true;L.maj={kma3:1,rotc:1,bsc:1};saveL();note('육사 해금 (테스트)','',0);render()}
  else if(b.id=='devwar'){L.officer=true;L.nightmare=1;saveL();S=fresh();newMonth();needName();if(S.phase!='name'){startWar()}else S.ph0='warstart';setTab('home');render()}
  else if(b.id=='wipe'){if(d.arm){delete d.arm;b.classList.remove('arm');b.textContent='기록 완전 초기화';try{localStorage.removeItem('rk-legacy');localStorage.removeItem('rk-save')}catch(e){}if(window.Native&&window.Native.isNative){Native.save('rk-legacy','');Native.save('rk-save','')}L={total:0,lives:0,officer:false,best:null,ach:[],cdx:{mos:[],omos:[],kp:[]},paths:[],ends:[]};S=fresh();S.nt=[];newMonth();qLife();needName();setTab('home');render();note('모든 기록을 초기화했다','',0)}else{d.arm=1;b.classList.add('arm');b.textContent='정말 지울까요? 한 번 더 누르면 삭제';setTimeout(()=>{if(d.arm){delete d.arm;b.classList.remove('arm');b.textContent='기록 완전 초기화'}},4000)}}
  else if(b.id=='reset'){if(d.arm){delete d.arm;b.textContent='처음부터';S=fresh();newMonth();qLife();render()}else{d.arm=1;b.textContent='정말 처음부터?';setTimeout(()=>{delete d.arm;b.textContent='처음부터'},3000)}}
