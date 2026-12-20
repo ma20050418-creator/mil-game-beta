@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>이병에서 대장까지</title>
+<title>내 꿈은 대장: 육군 인생 시뮬레이션</title>
 <script src="native.js"></script>
 <meta name="claude:search" content="한국 육군 군생활 육성 시뮬레이션 게임의 프로토타입. 매달 4주 동안 체력단련, 일과 충실, 주특기 공부, 개인정비, 전우와 교류 훈련소 5주 동안의 선택으로 기질과 보직(행정병, 취사병, 운전병, 소총수, 포병, 통신병, 정비병, 의무병, 수색병, 공병)과 전방·후방 자대가 정해진 뒤, 하사부터 원사까지 부사관 경력, 환생 후 사관학교·ROTC·학사장교로 소위부터 대장까지 오르는 장교 경력(2년 주기 전방·후방 순환과 주요직책 도전 포함)과 매년 전역 신청까지 이어지며, 중에서 행동을 골라(부대 방침에 따른 고정 칸과 자동 선택 포함) 능력치를 키우고 이병부터 병장까지 진급한다. 18개월 뒤 전역 심사에서 부사관 임관 요건을 확인하고 환생해 계승 보너스를 받는다. 올리브색 계급장 패치와 수양록 기록이 있는 육성 게임.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -144,7 +144,7 @@ html,body{height:100%}body{overflow:hidden;background:light-dark(#cfc8b0,#0e100b
 </section>
 <section class="view" id="v-stat"><div class="card"><h2>실적 · 진급 전망</h2><div id="perf"></div></div><div class="card"><h2>능력치</h2><p id="who"></p><div id="stats"></div><div id="fat"></div><p class="hint" id="tick"></p></div><div class="card"><h2>성격</h2><div id="trt"></div><button id="ren">이름 바꾸기</button></div></section>
 <section class="view" id="v-coh"><div class="card"><h2>동기 현황</h2><div id="coh"></div></div><div class="card"><h2>인물 관계</h2><div id="rel"></div></div></section>
-<section class="view" id="v-log"><div class="card"><h2>수양록</h2><ul id="log"></ul><div class="foot"><span class="hint">ver 0.13.0 beta</span><button id="reset">처음부터</button></div></div></section>
+<section class="view" id="v-log"><div class="card"><h2>수양록</h2><ul id="log"></ul><div class="foot"><span class="hint" id="ver">ver 0.15.2 beta</span><button id="reset">처음부터</button></div></div></section>
 <section class="view" id="v-ach"><div class="card"><h2>경로별 최고 계급</h2><div id="pbest"></div></div><div class="card"><h2>훈장 · 도감</h2><div id="ach"></div><p class="hint" id="leg"></p></div><div class="card" id="devcard"><h2>개발자 테스트</h2><p class="hint">진엔딩과 악몽을 건너뛰고 전시 모드를 바로 시작합니다. 전시 모드 해금 기록이 남고, 진행 중인 판은 새 판으로 바뀝니다.</p><button id="devwar">전시 모드 바로 해보기</button><button id="devkma">육사 해금 (테스트)</button><div class="devt"><button id="mtog"></button></div><p class="hint">베타 버전: 광고·멤버십 기능이 없습니다. 진급 확률과 계산 근거는 모두 공개됩니다.</p></div></section>
 </main>
 <div id="gobar"><button id="asv" hidden>자동 복무<small>중요한 달까지</small></button><button id="go" disabled>행동 4개를 선택</button></div>
@@ -293,6 +293,75 @@ html.war #acts,#acts:has(> :nth-child(6)){grid-template-columns:repeat(3,minmax(
 .astop:empty,.rgoal:empty{display:none}.astop{margin:0 0 10px;background:light-dark(#fde7d9,#3a2418);border-left:4px solid var(--ac);border-radius:8px;padding:8px 12px;font-size:13.5px}.astop b{color:var(--ac);margin-right:4px}
 .rgoal{margin:0 0 10px;background:var(--pn);border-radius:12px;padding:9px 12px;box-shadow:0 2px 0 var(--ln)}.rgh{display:flex;align-items:baseline;gap:8px}.rgh b{font-size:14.5px}.rgh small{color:var(--mut);font-size:11.5px}
 .rgoal ul{list-style:none;margin:5px 0 0;padding:0;display:grid;gap:2px;font-size:13px;color:var(--mut)}.rgoal li.ok{color:var(--ol);font-weight:700}.rgoal li em{font-style:normal;font-size:12px;opacity:.8}
+#msw{position:absolute;inset:0;z-index:55;pointer-events:none;display:grid;place-items:center;background:rgba(18,22,13,.93);animation:mswf .9s ease forwards}
+#msw div{text-align:center;color:#f4efdc;animation:mswt .9s cubic-bezier(.2,.8,.2,1) forwards}#msw small{display:block;font-size:14px;letter-spacing:.1em;opacity:.8}#msw b{font-size:clamp(46px,15vw,72px);font-weight:900;letter-spacing:-.02em;line-height:1}
+#msw i{display:block;height:3px;background:#c9b458;margin:8px auto 0;width:0;animation:mswl .7s .1s ease forwards}
+@keyframes mswf{0%{opacity:0}15%{opacity:1}75%{opacity:1}100%{opacity:0}}@keyframes mswt{0%{transform:translateY(24px);opacity:0}25%{transform:none;opacity:1}75%{transform:none;opacity:1}100%{transform:translateY(-18px);opacity:0}}@keyframes mswl{to{width:120px}}
+#cer{position:absolute;inset:0;z-index:60;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,rgba(60,74,40,.94),rgba(14,18,10,.97));animation:fd .3s;overflow:hidden}#cer.out{animation:fdo .26s forwards}@keyframes fdo{to{opacity:0}}
+#cer .cbx{position:relative;text-align:center;color:#f4efdc;padding:24px;max-width:88vw}
+#cer .csub{margin:0;font-size:14px;letter-spacing:.3em;color:#c9b458}
+#cer .cpatch{width:min(46vw,190px);margin:14px auto 8px;filter:drop-shadow(0 8px 20px rgba(0,0,0,.5));animation:cpin .7s .15s cubic-bezier(.2,1.4,.4,1) both}#cer .cpatch svg{width:100%;height:auto;display:block}
+@keyframes cpin{0%{transform:scale(2.4) rotate(-12deg);opacity:0}60%{opacity:1}100%{transform:none}}
+#cer .cfrom{margin:6px 0 0;font-size:16px;opacity:0;animation:fu .4s .7s forwards}#cer .cfrom s{opacity:.6}#cer .cfrom b{color:#e8d27a}
+#cer h2{margin:4px 0 0;font-size:clamp(34px,10vw,46px);opacity:0;animation:fu .45s .85s forwards}#cer .cs{margin:6px 0 0;color:#cfd3bd;font-size:15px;opacity:0;animation:fu .4s 1s forwards}
+#cer .cline{margin:16px auto 0;font-size:13px;line-height:1.6;color:#b9bea6;max-width:300px;opacity:0;animation:fu .4s 1.2s forwards}
+#cer #cerok{margin-top:18px;padding:13px 44px;border-radius:12px;border:0;background:#c9b458;color:#1b2012;font-size:19px;font-weight:900;opacity:0;animation:fu .4s 1.4s forwards;box-shadow:0 4px 0 #8a7a30}
+#cer #cerok:active{transform:translateY(3px);box-shadow:0 1px 0 #8a7a30}
+#cer.gen{background:radial-gradient(circle at 50% 40%,rgba(90,30,24,.95),rgba(18,8,6,.97))}#cer.gen .cpatch{width:min(60vw,240px)}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#cer .cf{position:absolute;inset:0;pointer-events:none}#cer .cf i{position:absolute;top:-20px;width:8px;height:14px;border-radius:2px;animation:cfall 2.6s linear infinite;opacity:.85}
+@keyframes cfall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(110vh) rotate(540deg)}}
+.stampw{display:flex;justify-content:center}.stamp{display:inline-block;border:4px solid currentColor;border-radius:10px;padding:4px 18px;transform:rotate(-6deg);animation:stp .45s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stp{0%{transform:scale(2.6) rotate(-14deg);opacity:0}100%{transform:rotate(-6deg);opacity:1}}
+.chip em{font-style:normal;font-variant-numeric:tabular-nums}
+.dhd{display:flex;align-items:center;gap:14px}.dhd .dpatch{width:68px;flex:none;animation:cpin .6s cubic-bezier(.2,1.4,.4,1) both}.dhd .dpatch svg{width:100%;height:auto;display:block}.dhd h2{margin:2px 0 0}
+.dbr li{opacity:0;animation:fu .35s forwards}.dbr b{font-variant-numeric:tabular-nums}
+.dtot{display:flex;justify-content:space-between;align-items:baseline;margin:10px 0 4px;padding:12px 14px;border-radius:12px;background:var(--ol);color:#f4efdc;opacity:0;animation:fu .4s forwards}.dtot small{font-size:14px}.dtot b{font-size:30px;font-variant-numeric:tabular-nums}
+
+#aload{position:absolute;inset:0;z-index:70;background:#1d2416;display:flex;flex-direction:column;justify-content:center;animation:fd .25s;overflow:hidden}#aload.out{animation:fdo .28s forwards}
+#aload .al-hd{margin:0 0 18px;text-align:center;color:#eae6d2;font-size:20px;font-weight:800;letter-spacing:.04em}#aload .al-hd small{display:block;font-size:13px;font-weight:400;color:#9aa088;margin-top:4px}#aload .al-sc{border-top:3px solid #c9b458;border-bottom:3px solid #c9b458}#aload .al-sc svg{width:100%;height:auto;display:block}
+.al-s1{stop-color:#bcd7e6;animation:sk1 3.6s linear infinite}.al-s2{stop-color:#eef0dc}
+@keyframes sk1{0%{stop-color:#f0b88a}30%{stop-color:#bcd7e6}70%{stop-color:#bcd7e6}100%{stop-color:#f0b88a}}
+.al-sun{animation:sun 3.6s linear infinite}@keyframes sun{0%{transform:translate(-20px,140px)}50%{transform:translate(180px,30px)}100%{transform:translate(380px,140px)}}
+.al-far{animation:scr 9s linear infinite}.al-near{animation:scr 4s linear infinite}.al-road{animation:scr2 .9s linear infinite}
+@keyframes scr{to{transform:translateX(-360px)}}@keyframes scr2{to{transform:translateX(-40px)}}
+.al-bob{animation:bob .45s ease-in-out infinite alternate}.al-d2{animation-delay:-.15s}.al-d3{animation-delay:-.3s}@keyframes bob{to{transform:translateY(-3px)}}
+.al-lg{transform-box:fill-box;transform-origin:50% 0}.al-l1{animation:lg .45s ease-in-out infinite alternate}.al-l2{animation:lg .45s ease-in-out infinite alternate-reverse}
+@keyframes lg{from{transform:rotate(26deg)}to{transform:rotate(-26deg)}}
+.al-ar{transform-box:fill-box;transform-origin:50% 0}.al-ar rect,.al-ar circle{transform:translateY(0)}.al-a1{animation:lg .45s ease-in-out infinite alternate-reverse}.al-a2{animation:lg .45s ease-in-out infinite alternate}
+#aload .al-ui{padding:20px 22px calc(30px + env(safe-area-inset-bottom));color:#eae6d2;text-align:center}
+.al-cap{margin:0;font-size:15px;color:#c9b458;letter-spacing:.06em}.al-cap::after{content:'';display:inline-block;width:1.2em;text-align:left;animation:dots 1.2s steps(4) infinite;overflow:hidden;vertical-align:bottom}
+@keyframes dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+.al-mo{margin:6px 0 14px;font-size:clamp(28px,8.4vw,38px);font-weight:900;font-variant-numeric:tabular-nums}.al-mo small{display:block;font-size:14px;font-weight:400;color:#9aa088;margin-top:4px}
+.al-bar{height:10px;border-radius:6px;background:#3a4530;overflow:hidden}.al-bar i{display:block;height:100%;width:0;background:#c9b458;border-radius:6px}
+.al-ev{min-height:1.4em;margin:12px 0 0;font-size:14px;color:#b9bea6}.al-sk{margin:10px 0 0;font-size:12px;color:#7d8470}
+
+#title{position:absolute;inset:0;z-index:90;background:#151a10;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;animation:fd .4s}
+#title.out{animation:tout .65s ease-in forwards}@keyframes tout{to{opacity:0;transform:scale(1.06)}}
+#title .t-art{position:absolute;inset:0}#title .t-art svg{width:100%;height:100%;display:block}
+.t-sun{animation:tsun 6s ease-in-out infinite alternate;transform-origin:210px 552px}@keyframes tsun{from{transform:translateY(8px) scale(.96)}to{transform:translateY(-6px) scale(1.04)}}
+.t-stars{animation:tw 3s ease-in-out infinite alternate}@keyframes tw{from{opacity:.4}to{opacity:1}}
+.t-flag{transform-origin:0 -210px;animation:flg 2.4s ease-in-out infinite alternate}@keyframes flg{from{transform:skewY(-3deg) scaleX(.96)}to{transform:skewY(3deg) scaleX(1.02)}}
+#title .t-top{position:relative;padding:calc(54px + env(safe-area-inset-top)) 26px 0;color:#f4ead0;text-align:center}
+.t-kick{margin:0;font-size:13px;letter-spacing:.24em;color:#f3cf8a;opacity:0;animation:fu .6s .2s forwards}
+#title h1{margin:12px 0 14px;font-size:clamp(44px,13.5vw,64px);line-height:1.02;font-weight:900;letter-spacing:-.03em;text-shadow:0 4px 18px rgba(0,0,0,.45);opacity:0;animation:tin .8s .35s cubic-bezier(.2,1.2,.4,1) forwards}
+#title h1 span{color:#f3cf5a}@keyframes tin{from{opacity:0;transform:translateY(20px) scale(.94)}to{opacity:1;transform:none}}
+.t-rk{width:min(72vw,280px);height:auto;opacity:0;animation:fu .6s .8s forwards}
+#title .t-bot{position:relative;padding:0 24px calc(34px + env(safe-area-inset-bottom));text-align:center;color:#e9dfc4}
+.t-tap{margin:0;font-size:19px;font-weight:800;letter-spacing:.06em;animation:tap 1.4s ease-in-out 1.2s infinite;opacity:0}
+@keyframes tap{0%,100%{opacity:.35}50%{opacity:1}}
+.t-meta{margin:10px 0 0;font-size:13px;color:#b8ae94}.t-ver{margin:6px 0 0;font-size:12px;color:#8c8572}.t-ver b{background:#c9b458;color:#1b2012;border-radius:4px;padding:1px 6px;margin-right:4px}
+#title h1{margin-top:6px}.t-sub{margin:-4px 0 16px;font-size:17px;font-weight:700;letter-spacing:.18em;color:#f3cf8a;opacity:0;animation:fu .6s .7s forwards}
+#title h1 span{font-size:1.3em;line-height:1}
+
+#title h1{opacity:1!important;animation:none!important}
+#title h1 .t1{display:inline-block;font-style:normal;opacity:0;animation:tin .9s .3s cubic-bezier(.2,1.2,.4,1) forwards}
+#title h1 span{display:inline-block;opacity:0;animation:tdj .7s 1.5s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes tdj{0%{opacity:0;transform:scale(2.2);filter:blur(6px)}60%{opacity:1;filter:none}100%{opacity:1;transform:none}}
+.t-sub{animation-delay:2.05s!important}
+.t-rk{width:min(40vw,150px)!important;opacity:1!important;animation:none!important}
+.t-st{opacity:0;transform-box:fill-box;transform-origin:center;animation:tst .45s cubic-bezier(.2,1.6,.4,1) forwards}@keyframes tst{from{opacity:0;transform:scale(0) rotate(-90deg)}to{opacity:1;transform:none}}
+.t-tap{animation-delay:3s!important}
 </style>
 <button id="setb" aria-label="설정"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 2.5h3.4l.5 2.6 2 .9 2.2-1.5 2.4 2.4-1.5 2.2.9 2 2.6.5v3.4l-2.6.5-.9 2 1.5 2.2-2.4 2.4-2.2-1.5-2 .9-.5 2.6h-3.4l-.5-2.6-2-.9-2.2 1.5-2.4-2.4 1.5-2.2-.9-2-2.6-.5v-3.4l2.6-.5.9-2-1.5-2.2 2.4-2.4 2.2 1.5 2-.9z" fill="#8f9396" stroke="#1b1d12" stroke-width="1.4" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.4" fill="#f4f1e4" stroke="#1b1d12" stroke-width="1.4"/></svg></button>
 <button id="bell" aria-label="알림">🔔<span id="bellc" hidden></span></button>
@@ -856,16 +925,15 @@ function render(){
  $('who').textContent=`${S.life}회차 인생 · 육군 ${O||C?'장교':N?'부사관':'병사'}`+(O?' · '+PATH[S.cpath].s+' 출신':'')+(S.mos?' · '+mosName():'')+(S.mos&&S.unit?' · '+UNIT[S.unit].s:'')+(O?' · '+post():'')+(S.title?` · 칭호 ${S.title}`:'');
  const rq=O?(S.b707&&S.orank>=5?null:OREQ[S.orank]):N?NREQ[S.nrank]:null,er=REQ[S.rank]||{},req=q=>Object.entries(q).map(([k,v])=>NM[k]+' '+v).join(', ');
  $('next').textContent=S.phase=='path'?(kmaOpen()?'병사, 3사, ROTC, 학사장교, 육사 중에서 고른다':'병사, 3사, ROTC, 학사장교 중에서 고른다 · 육사는 잠김'):
-  O?(rq?`다음 진급: ${OR[S.orank+1]} · 계급 ${OMIN[S.orank]/12}년·근속 ${OSV[S.orank]}년 이상 · ${req(rq)}`:(S.b707?'707특수임무단장 · 장군 진급 없음':'최고 계급 · 대장'))+(S.b707?' · 707특수임무단':'')+(S.lt?'':' · 장기복무 심사 2년차 말 (주특기·평판 40)'):
-  N?(rq?`다음 진급: ${NR[S.nrank+1]} · 계급 ${NMIN[S.nrank]/12}년 이상 · ${req(rq)}`:S.sgm?'부사관의 정점 · 주임원사':'주임원사 선발: 원사 3년, 리더십·평판 92')+(S.lt?'':' · 장기복무 심사 3년차 말 (주특기·평판 55)'):
+  O?(rq?`다음 ${OR[S.orank+1]} · ${shortReq(rq,OMIN[S.orank],OSV[S.orank])}`:(S.b707?'707특수임무단장 · 장군 진급 없음':'최고 계급 · 대장')):
+  N?(rq?`다음 ${NR[S.nrank+1]} · ${shortReq(rq,NMIN[S.nrank],0)}`:S.sgm?'부사관의 정점 · 주임원사':'주임원사 선발: 원사 3년, 리더십·평판 92'):
   C?'생도 과정의 선택으로 병과가 정해진다':
   tr?(S.tw>5?'수료 · 보직 발표':`수료까지 ${5-S.tw}주 · 선택한 기질로 보직이 정해진다`):S.rank<3?`다음 진급: ${RK[S.rank+1]} (${Math.max(DUE[S.rank]+(S.pd||0),S.m+1)}개월차 심사${S.pd?` · ${S.pd}개월 누락`:''})`+(Object.keys(er).length?' · '+req(er):''):'최고 병 계급 · 전역 심사 대기';
- if(K){const pi=promoInfo();if(pi&&pi.p!=null)$('next').textContent+=oddsOn()?` · 진급 확률 ${Math.round(pi.p*100)}%`:' · 진급 확률 비공개'}
- if(K)$('next').textContent+=' · '+caps()+(N&&S.nrank<2?` · 근속진급 ${S.nrank?'중사 11년':'하사 5년'}`:'');
+ if(K){const pi=promoInfo();if(pi&&pi.p!=null)$('next').textContent+=oddsOn()?` · 확률 ${Math.round(pi.p*100)}%`:' · 확률 비공개'}
  if(S.phase!='path'&&!C)$('cal').textContent+=` · 만 ${age()}세`;
  const tk=O?(rq||{}):N?(rq||{ldr:92,rep:92}):C?{}:NCO;
  $('stats').innerHTML=ST.map(([k,n])=>`<div class="sr"><span>${n}</span><div class="bar"><i style="width:${Math.min(100,S[k])}%"></i>${tk[k]?`<b style="left:${tk[k]}%"></b>`:''}</div><strong>${Math.round(S[k])}</strong></div>`).join('');
- $('tick').textContent=K?(rq?'빨간 눈금은 다음 진급 요건':N?'빨간 눈금은 주임원사 요건':'최고 계급 도달')+' · 간부는 능력치가 높을수록 성장이 느려짐':C?'임관 후 진급 요건이 표시됩니다':'빨간 눈금은 부사관 임관 요건';
+ $('tick').textContent=K?(rq?'빨간 눈금은 다음 진급 요건':N?'빨간 눈금은 주임원사 요건':'최고 계급 도달')+(rq?` · 진급 최소 계급 ${(O?OMIN[S.orank]:NMIN[S.nrank])/12}년`+(O?`·근속 ${OSV[S.orank]}년`:''):'')+(S.lt?'':O?' · 장기복무 심사 2년차 말 (주특기·평판 40)':' · 장기복무 심사 3년차 말 (주특기·평판 55)')+' · '+caps()+(N&&S.nrank<2?` · 근속진급 ${S.nrank?'중사 11년':'하사 5년'}`:'')+' · 간부는 능력치가 높을수록 성장이 느려짐':C?'임관 후 진급 요건이 표시됩니다':'빨간 눈금은 부사관 임관 요건';
  {const sk=sceneKey(),bg=$('scbg');if(bg.dataset.k!=sk){bg.innerHTML=sceneSvg();bg.dataset.k=sk}}
  $('avw').innerHTML=avatar();$('say').textContent=S.say||(S.say=moodLine());$('avn').textContent=`${myName()} · ${S.phase=='path'||S.phase=='name'?'입대 전':rankName()} · ${tNames()}`;
  $('trt').innerHTML=`<div class="trt">${(S.traits||[]).map(k=>`<p><b>${TRAITS[k].n}</b> · ${TRAITS[k].d}</p>`).join('')}</div><p class="hint">성격은 인생마다 무작위 2개. 일부 이벤트에 성격 전용 선택지가 생긴다.</p>`;
@@ -940,7 +1008,7 @@ function advance(){if(S.war)return wAdvance();
  if(S.men<=10){add('rep',-8);S.men=25;S.flags.slip=1;notes.push('멘탈이 무너져 실수가 잦았다. 평판이 떨어졌다.')}
  if(!K&&S.rank<3&&S.m>=DUE[S.rank]+(S.pd||0)){const miss=S.tut?[]:Object.entries(REQ[S.rank]).filter(([k,v])=>S[k]<v);
   if(miss.length){S.delays++;notes.push(`진급 누락. ${miss.map(([k,v])=>NM[k]+' '+v).join(', ')} 이상이 필요하다. 다음 달 재심사.`)}
-  else{S.rank++;S.pd=0;promo=true;if(S.tut&&S.rank>=2){S.tut=0;S.tutFin=1;L.tutRe=0;ach('교육 수료');saveL()}S.pt=S.m;queueSc(['','pfc','cpl','sgt'][S.rank]);notes.push(`${RK[S.rank]}${jo(RK[S.rank])} 진급했다!`);cele(`${RK[S.rank]} 진급!`,S.coh&&S.coh.every(c=>c.r<S.rank)?'동기 중 가장 먼저 진급했다':'계급장이 하나 늘었다')}}
+  else{S.rank++;S.pd=0;promo=true;if(S.tut&&S.rank>=2){S.tut=0;S.tutFin=1;L.tutRe=0;ach('교육 수료');saveL()}S.pt=S.m;queueSc(['','pfc','cpl','sgt'][S.rank]);notes.push(`${RK[S.rank]}${jo(RK[S.rank])} 진급했다!`);promoCer(RK[S.rank-1],RK[S.rank],S.coh&&S.coh.every(c=>c.r<S.rank)?'동기 중 가장 먼저 진급했다':'계급장이 하나 늘었다')}}
  if(!K&&S.coh){for(const c of S.coh)if(c.r<3&&S.m>=DUE[c.r]+c.dl){if(Math.random()<Math.min(.97,.82*c.p)){c.r++;c.pt=S.m;if(c.r>S.rank)notes.push(`동기 ${c.n}${ga(c.n)} 먼저 ${RK[c.r]}${jo(RK[c.r])} 진급했다.`)}else c.dl++}cohCheck()}
  notes.forEach(lg);
  const diff=keys.map(k=>[k,Math.round(S[k])-Math.round(b[k])]).filter(x=>x[1]);
@@ -952,7 +1020,7 @@ function advance(){if(S.war)return wAdvance();
  else if(!S.war&&S.career!='cad'&&Math.random()<.16*(hasT('lucky')?.7:1)&&(bp=BAD.filter(e=>(!e.w||e.w(S))&&!(S.badT&&S.badT[e.t]!=null&&(S.nm||S.m)-S.badT[e.t]<12))).length){const e=bp[Math.floor(Math.random()*bp.length)];S.badT=S.badT||{};S.badT[e.t]=S.nm||S.m;S.ev={t:e.t,d:e.d,c:e.c,bad:1};S.flags.bad=1}
  else if(Math.random()<.05*(hasT('lucky')?2:1)&&rp.length){const e=rp[Math.floor(Math.random()*rp.length)];S.ev={t:e.t,d:e.d,c:e.c,rare:1};S.flags.rare=1;toast('희귀 이벤트 발생')}
  else{S.evT=S.evT||{};const sp=SEV.filter(e=>e.src==srcOf(S)&&(!e.w||e.w(S))&&!(S.evT[e.t]!=null&&S.nm-S.evT[e.t]<e.cd)),pool0=EV.filter(e=>(O?(e.off||e.all):N?!ENONLY.has(e.t)&&!e.off:!e.nco&&!e.off)&&(!e.w||e.w(S))).concat(K?sp:[]),now=K?S.nm:S.m,gap=K?18:5,S_seen=(S.seen=S.seen||{}),pool1=pool0.filter(e=>S_seen[e.t]==null||now-S_seen[e.t]>=gap),pool=pool1.length?pool1:pool0,e=pool[Math.floor(Math.random()*pool.length)],r=e.r?e.r(S):e;S_seen[e.t]=now;S.ev=e.mg?mkEv(e):{t:e.t,d:r.d,c:[...r.c,...(TOPT[e.t]||[]).filter(([k])=>hasT(k)).map(([k,c])=>({...c,l:`[${TRAITS[k].n}] ${c.l}`}))],src:e.src};if(e.src)S.evT[e.t]=S.nm}
- S.phase='event';render();
+ S.phase='event';if(!AUTO&&(K?S.nm%12==0:S.m==12))mSweep(K?`${Math.floor(S.nm/12)+1}년차`:'입대 2년차',K?`${CAR[S.career]} · 새해 복무 시작`:'남은 복무 6개월');render();
 }
 
 function pick(i){const c=S.ev.c[i];
@@ -1076,10 +1144,53 @@ function evScore(c){if(c.mg||c.rand)return -99;const tg=target();let s=0;const v
  if(c.rk)s=c.rk[0]*val(c.rk[1].e)+(1-c.rk[0])*(val(c.rk[2].e)-(c.rk[2].deb?6:0)-(c.rk[2].perf?4:0));else s=val(c.e)-(c.deb?6:0)+(c.perf||0)*1.5;return s}
 function stopPlan(){if(S.fat>=85)return `피로가 ${Math.round(S.fat)}이다. 직접 쉬어 가자.`;if(S.men<=20)return `멘탈이 ${Math.round(S.men)}로 위험하다. 직접 챙기자.`;return null}
 function stopEv(promo){const e=S.ev;if(promo)return '진급 소식이 있다.';if(!e)return null;if(e.bad)return `위기: ${e.t}. 직접 판단하자.`;if(e.rare)return `희귀 이벤트: ${e.t}!`;return null}
+function shortReq(q,gmin,svc){const miss=Object.entries(q).filter(([k,v])=>S[k]<v),left=Math.max(gmin-S.gm,svc?svc*12-S.nm:0);
+ return (left>0?`${left>=12?Math.ceil(left/12)+'년':left+'개월'} 뒤 심사`:'심사 대상')+(miss.length?` · 부족 ${miss.map(([k,v])=>NM[k]+' '+v).join(', ')}`:' · 요건 충족')}
+
+let AUTO=0;
+function mSweep(big,small){try{if(typeof document=='undefined')return;const o=document.createElement('div');o.id='msw';o.innerHTML=`<div><small>${small}</small><b>${big}</b><i></i></div>`;const old=$('msw');if(old)old.remove();$('app').appendChild(o);sfx('blip');const mb=$('mbox');mb.style.animation='su .26s .6s ease-out both';setTimeout(()=>{o.isConnected&&o.remove();mb.style.animation=''},900)}catch(e){}}
+function promoCer(from,to,sub,gen){note(`${to} 진급!`,sub,0);if(AUTO){S.cerQ=[from,to,sub,gen];return}setTimeout(()=>showCer(from,to,sub,gen),520)}
+function showCer(from,to,sub,gen){try{if(typeof document=='undefined')return;const old=$('cer');if(old)old.remove();const o=document.createElement('div');o.id='cer';if(gen)o.className='gen';
+ const cf=[...Array(18)].map((_,i)=>`<i style="left:${(i*37)%100}%;animation-delay:${(i%6)*.12}s;background:${['#b8860b','#5d7a3a','#c9b458','#e9e3cc'][i%4]}"></i>`).join('');
+ o.innerHTML=`<div class="cf">${cf}</div><div class="cbx"><p class="csub">진급 신고</p><div class="cpatch">${patch()}</div><p class="cfrom"><s>${from}</s> → <b>${to}</b></p><h2>${to} 진급</h2><p class="cs">${sub||''}</p><p class="cline">“신고합니다. ${to} ${L.name?L.name+((L.name.charCodeAt(L.name.length-1)-0xAC00)%28?'은':'는'):''} 진급을 명받았습니다. 이에 신고합니다. 필승!”</p><button id="cerok">필승!</button></div>`;
+ $('app').appendChild(o);bgmDuck(2.6);sfx('big');buzz([30,60,30]);
+ const end=()=>{o.classList.add('out');setTimeout(()=>o.isConnected&&o.remove(),260)};$('cerok').onclick=e=>{e.stopPropagation();sfx('pick');end()}}catch(e){}}
+function countUp(){try{document.querySelectorAll('#mbox [data-cu]').forEach(el=>{const v=+el.dataset.cu,sg=el.dataset.sg,pre=el.dataset.pre||'',d=+(el.dataset.d||0),T=420+Math.min(500,Math.abs(v)*25);const t0=performance.now()+d;el.textContent=pre+'0';const f=t=>{const p=Math.max(0,Math.min(1,(t-t0)/T)),e=1-Math.pow(1-p,3),c=Math.round(v*e);el.textContent=pre+(sg&&c>0?'+':'')+c;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}catch(e){}}
+
+const ALCAP=['행군 중','전술 훈련 중','부대 순찰 중','야간 행군 중','훈련장 이동 중','경계 근무 중'];
+function aSoldier(){const K='#1c2414',U='#5d6e3f',D='#46552f',SK='#f0c9a0';
+ return `<g class="al-sd"><g class="al-lg al-l1"><rect x="-6" y="0" width="11" height="34" rx="4" fill="${D}"/><rect x="-7" y="30" width="16" height="8" rx="3" fill="${K}"/></g>
+ <g class="al-lg al-l2"><rect x="-6" y="0" width="11" height="34" rx="4" fill="${U}"/><rect x="-7" y="30" width="16" height="8" rx="3" fill="${K}"/></g>
+ <g class="al-ar al-a2"><rect x="-5" y="-30" width="10" height="28" rx="4" fill="${D}"/></g>
+ <rect x="-14" y="-36" width="28" height="40" rx="8" fill="${U}"/><rect x="-14" y="-6" width="28" height="5" fill="${K}" opacity=".7"/>
+ <rect x="-3" y="-60" width="34" height="5" rx="2" fill="${K}" transform="rotate(-38 -3 -58)"/>
+ <rect x="-12" y="-46" width="24" height="12" fill="${SK}"/><circle cx="0" cy="-50" r="11" fill="${SK}"/><path d="M-14 -50a14 13 0 0 1 28 0z" fill="${D}" stroke="${K}" stroke-width="1.5"/><rect x="-15" y="-52" width="30" height="4" rx="2" fill="${D}"/><circle cx="5" cy="-46" r="1.6" fill="${K}"/>
+ <g class="al-ar al-a1"><rect x="-5" y="-30" width="10" height="28" rx="4" fill="${U}"/><circle cx="0" cy="-2" r="4.5" fill="${SK}"/></g></g>`}
+function aScene(){const tr=(x,s)=>`<g transform="translate(${x} 150) scale(${s})"><rect x="-3" y="-6" width="6" height="12" fill="#4a3a26"/><path d="M0 -44L16 -6H-16z" fill="#3f5a2e"/><path d="M0 -58L12 -28H-12z" fill="#4c6b36"/></g>`;
+ const mt=`<path d="M0 150L60 92 110 130 170 78 240 136 300 96 360 150z" fill="#8ea07a"/><path d="M360 150L420 92 470 130 530 78 600 136 660 96 720 150z" fill="#8ea07a"/>`;
+ let trees='';for(let i=0;i<8;i++)trees+=tr(i*90+30,.8+(i%3)*.15);
+ return `<svg viewBox="0 0 360 220" aria-hidden="true"><defs><linearGradient id="alsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="al-s1"/><stop offset="1" class="al-s2"/></linearGradient></defs>
+ <rect width="360" height="220" fill="url(#alsk)"/><g class="al-sun"><circle cx="0" cy="0" r="16" fill="#f6d46a"/></g>
+ <g class="al-far">${mt}</g><g class="al-near">${trees}<g transform="translate(360 0)">${trees}</g></g>
+ <rect y="168" width="360" height="52" fill="#a4865a"/><g class="al-road"><path d="M0 194H720" stroke="#c9ad7c" stroke-width="4" stroke-dasharray="22 18"/></g>
+ <g transform="translate(150 148)"><g class="al-bob">${aSoldier()}</g></g>
+ <g transform="translate(212 150) scale(.82)" opacity=".85"><g class="al-bob al-d2">${aSoldier()}</g></g>
+ <g transform="translate(92 150) scale(.82)" opacity=".85"><g class="al-bob al-d3">${aSoldier()}</g></g></svg>`}
+const alT=([nm,m])=>`복무 ${Math.floor(nm/12)}년 ${nm%12}개월<small>${Math.floor(nm/12)+1}년차 · ${m}월</small>`;
+function aLoad(seq,evs,done){if(typeof document=='undefined'){done();return}
+ const n=seq.length-1,T=Math.max(1600,Math.min(3600,n*260));const old=$('aload');if(old)old.remove();
+ const o=document.createElement('div');o.id='aload';o.innerHTML=`<p class="al-hd">자동 복무 중<small>중요한 일이 생기면 멈춘다</small></p><div class="al-sc">${aScene()}</div><div class="al-ui"><p class="al-cap" id="alcap">${ALCAP[0]}</p><p class="al-mo" id="almo">${alT(seq[0])}</p><div class="al-bar"><i id="albar"></i></div><p class="al-ev" id="alev"></p><p class="al-sk">화면을 누르면 건너뛴다</p></div>`;
+ $('app').appendChild(o);bgmDuck(T/1000);let fin=0,t0=performance.now(),ci=0;
+ const end=()=>{if(fin)return;fin=1;o.classList.add('out');setTimeout(()=>{o.isConnected&&o.remove();done()},280)};o.onclick=end;
+ const f=t=>{if(fin)return;const p=Math.min(1,(t-t0)/T),k=Math.min(n,Math.floor(p*n+.0001)),c=seq[Math.max(0,k)];
+  $('almo').innerHTML=alT(c);$('albar').style.width=(p*100)+'%';
+  const nci=Math.floor((t-t0)/900)%ALCAP.length;if(nci!=ci){ci=nci;$('alcap').textContent=ALCAP[(ci+n)%ALCAP.length]}
+  if(evs.length){const ei=Math.min(evs.length-1,Math.floor(p*evs.length));$('alev').textContent='· '+evs[ei]}
+  if(p<1)requestAnimationFrame(f);else setTimeout(end,350)};requestAnimationFrame(f)}
 function autoSvc(){if(!isK()||S.war||S.phase!='plan')return;const b0={};for(const k of ['str','skl','ldr','men','rep','fat'])b0[k]=S[k];
- let n=0,why=null,evs=[];S.astop=null;
+ let n=0,why=null,evs=[],seq=[[S.nm,pmon()+1]];S.astop=null;AUTO=1;
  while(n<36){if(S.phase!='plan')break;if(n>0){why=stopPlan();if(why)break}
-  if(S.plan.length<4)autoFill();const r0=S.rank+'|'+S.nrank+'|'+S.orank;advance();n++;
+  if(S.plan.length<4)autoFill();const r0=S.rank+'|'+S.nrank+'|'+S.orank;advance();n++;seq.push([S.nm,pmon()+1]);
   const promo=r0!=S.rank+'|'+S.nrank+'|'+S.orank;
   if(S.scq&&S.scq.length){why='새 이야기가 시작된다.';break}
   if(S.phase=='event'){const w=stopEv(promo);if(w){why=w;break}
@@ -1087,8 +1198,8 @@ function autoSvc(){if(!isK()||S.war||S.phase!='plan')return;const b0={};for(cons
    if(S.phase=='mgr')afterEv()}
   if(S.phase!='plan'){why=S.phase=='year'?'연말 인사 심사다.':null;break}}
  const d=Object.entries(b0).map(([k,v])=>[k,Math.round(S[k])-Math.round(v)]).filter(x=>x[1]);
- S.astop=S.phase=='plan'?why:null;lg(`자동 복무 ${n}개월`+(evs.length?` · 지나간 일: ${evs.join(', ')}`:''));
- note(`자동 복무 ${n}개월`,(d.map(([k,v])=>`${NM[k]} ${v>0?'+':''}${v}`).join(' · ')||'큰 변화 없음')+(why?` · 멈춤: ${why}`:''),1);render()}
+ AUTO=0;const cq=S.cerQ;S.cerQ=null;S.astop=S.phase=='plan'?why:null;lg(`자동 복무 ${n}개월`+(evs.length?` · 지나간 일: ${evs.join(', ')}`:''));render();
+ aLoad(seq,evs,()=>{note(`자동 복무 ${n}개월`,(d.map(([k,v])=>`${NM[k]} ${v>0?'+':''}${v}`).join(' · ')||'큰 변화 없음')+(why?` · 멈춤: ${why}`:''),cq?0:1);if(cq)setTimeout(()=>showCer(...cq),200)})}
 // ── 계급별 목표 ──
 function rgKey(){return S.career+(isO()?S.orank:S.nrank)}
 function rgInit(){if(!isK()||S.war)return;if(!S.rg||S.rg.k!=rgKey())S.rg={k:rgKey(),ev:0,tr:0,kp0:S.keyDone||0,done:[]}}
@@ -1451,11 +1562,11 @@ function yearReview(){const y=S.nm/12,O=isO(),notes=[];S.yr0f=0;let forced=false
  else if(ri<top&&S.gm>=mins[ri]&&(!O||S.nm>=OSV[ri]*12)){const q=reqs[ri],miss=Object.entries(q).filter(([k,v])=>S[k]<v),nx=names[ri+1],tn=O&&ri>=2?(TRYN[S.tries||0]||'')+' ':'';if(O&&ri>=2)S.tries=(S.tries||0)+1;
   if(miss.length)notes.push(`${nx} ${tn}진급 심사 대상이지만 ${miss.map(([k,v])=>NM[k]+' '+v).join(', ')} 이상이 필요해 이번엔 어렵다.`);
   else{const mg=Math.min(...Object.entries(q).map(([k,v])=>S[k]-v)),base=O?OBASE[ri]:.35,kb=(O&&S.cpath=='kma'&&ri>=5?.05:0)+(O?Math.min(.05,.01*(S.keyDone||0)):0)+(S.flags.rec?.2:0);
-   if(Math.random()<Math.min(.95,base+(O?Math.min(.1,mg/50):mg/20)+kb+perfB()+monB()+repB())){if(O)S.orank++;else S.nrank++;S.gm=0;pr=1;S.tries=0;S.passed=0;S.flags.rec=0;S.perf=0;S.pt=S.nm;qPromo(O);notes.push(`${nx} ${tn}진급 선발!`);S.say=pickR(LINES.promo).replace('{r}',nx);lg(`${nx}${jo(nx)} 진급했다.`);cele(`${nx} 진급!`,(S.coh&&S.coh.every(c=>c.r<myR())?'동기 중 가장 먼저! ':'')+(tn?tn+'심사 선발':''),O&&S.orank>=6?'big':'');
+   if(Math.random()<Math.min(.95,base+(O?Math.min(.1,mg/50):mg/20)+kb+perfB()+monB()+repB())){if(O)S.orank++;else S.nrank++;S.gm=0;pr=1;S.tries=0;S.passed=0;S.flags.rec=0;S.perf=0;S.pt=S.nm;qPromo(O);notes.push(`${nx} ${tn}진급 선발!`);S.say=pickR(LINES.promo).replace('{r}',nx);lg(`${nx}${jo(nx)} 진급했다.`);promoCer(names[ri],nx,(S.coh&&S.coh.every(c=>c.r<myR())?'동기 중 가장 먼저! ':'')+(tn?tn+'심사 선발':'진급 심사 선발'),O&&S.orank>=6);
     if(O&&S.orank==6){ach('장군');notes.push('별을 달았다. 장군이 됐다.')}
     if(O&&S.orank==9)ach('4성 장군')}
    else{S.say=pickR(LINES.kmiss);S.yr0f=1;notes.push(`${nx} ${tn}진급 심사에서 경쟁 끝에 탈락했다.`+(O&&ri>=2?` (남은 기회 ${OTRY[ri]-S.tries}회)`:''))}}}
- if(!O&&!pr&&((S.nrank==0&&S.gm>=60)||(S.nrank==1&&S.gm>=132))){S.nrank++;S.gm=0;S.pt=S.nm;S.flags.kn=1;S.perf=0;qPromo(0);const nx=NR[S.nrank];cele(`${nx} 진급!`,'근속진급');notes.push(`근속진급으로 ${nx}${jo(nx)} 진급했다.`);lg(`근속진급: ${nx}`)}
+ if(!O&&!pr&&((S.nrank==0&&S.gm>=60)||(S.nrank==1&&S.gm>=132))){S.nrank++;S.gm=0;S.pt=S.nm;S.flags.kn=1;S.perf=0;qPromo(0);const nx=NR[S.nrank];promoCer(NR[S.nrank-1],nx,'근속진급');notes.push(`근속진급으로 ${nx}${jo(nx)} 진급했다.`);lg(`근속진급: ${nx}`)}
  const ltY=O?PATH[S.cpath].ob-1:3,lq=O?40:45;
  if(!S.lt&&y==ltY){if(S.skl>=lq&&S.rep>=lq){S.lt=1;notes.push('장기복무 선발! 정년까지 복무할 수 있다.');lg('장기복무에 선발됐다.')}
   else notes.push(`장기복무 선발에서 탈락했다 (주특기·평판 ${lq} 필요). 다음 해 말에 의무복무가 끝난다.`)}
@@ -1516,6 +1627,7 @@ function retire(title,txt){
 const dLab=()=>{const d=mgD();return d>.66?'쉬움':d>.33?'보통':'어려움'};
 function mgBtns(){const e=S.ev,v=S[e.st];
  return `<button class="pick" data-c="0">도전 · ${MGN[e.mg]} 미니게임<small>난이도 ${dLab()} · ${NM[e.st]} ${Math.round(v)}${S.fat>50?`, 피로 ${Math.round(S.fat)}`:''} 반영</small></button><button class="pick" data-c="1">랜덤 · 능력치 판정<small>${NM[e.st]} 기준 · 예상 ${GN[gOf(rollV()+17.5)]} 전후</small></button><p class="hint">${[3,2,1,0].map(g=>`${GN[g]}: ${fx(effRes(e,g))||'변화 없음'}`).join(' / ')}${e.a?` · 특급이면 업적 ${e.a}`:''}</p>`}
+let LCU='';
 function modal(){
  const m=$('modal');
  if(S.phase!='mg'&&MG){MG.stop();MG=null}
@@ -1539,12 +1651,12 @@ function modal(){
   <div class="ev"><h3>${U.s} · ${U.n}</h3><p>${U.d}</p><p class="note">${U.tip}</p></div>${tp()}
   <div class="ch"><button class="pick" ${c?'data-comm':'data-unit'}>${c?'소위 임관':'자대로 출발'}<small>${c?'소대장으로 부임한다':'이병 생활이 시작된다'}</small></button></div>`}
  else if(S.phase=='event'){const r=S.res;
-  h=`<p class="sub">${r.head}</p><h2>${r.title}</h2>${r.say?`<div class="sayr"><span>${avatar()}</span><p>“${r.say}”</p></div>`:''}<div>${r.diff.map(([k,v],i)=>{const good=(k=='fat'||k=='enemy')?v<0:v>0;return `<span class="chip ci ${good?'up':'dn'}" style="animation-delay:${i*60}ms">${NM[k]} ${v>0?'+':''}${v}</span>`}).join('')||'<span class="hint">변화 없음</span>'}</div>${r.notes.slice(0,2).map(n=>`<p class="note">${n}</p>`).join('')}${r.notes.length>2?`<p class="hint">외 ${r.notes.length-2}건은 수양록에 기록됨</p>`:''}
+  h=`<p class="sub">${r.head}</p><h2>${r.title}</h2>${r.say?`<div class="sayr"><span>${avatar()}</span><p>“${r.say}”</p></div>`:''}<div>${r.diff.map(([k,v],i)=>{const good=(k=='fat'||k=='enemy')?v<0:v>0;return `<span class="chip ci ${good?'up':'dn'}" style="animation-delay:${i*60}ms">${NM[k]} <em data-cu="${v}" data-sg="1" data-d="${i*60}">${v>0?'+':''}${v}</em></span>`}).join('')||'<span class="hint">변화 없음</span>'}</div>${r.notes.slice(0,2).map(n=>`<p class="note">${n}</p>`).join('')}${r.notes.length>2?`<p class="hint">외 ${r.notes.length-2}건은 수양록에 기록됨</p>`:''}
   <div class="ev${S.ev.rare?' rare':''}">${S.ev.rare?'<p class="tag">희귀 이벤트</p>':''}${S.ev.bad?'<p class="tag cbad">위기</p>':''}${S.ev.src?`<p class="tag csrc">출신 · ${SRCN[S.ev.src]}</p>`:''}${S.ev.cat?`<p class="tag c${S.ev.cat}">${S.ev.cat=='tr'?'훈련':'측정 평가'}</p>`:''}<h3>${S.ev.t}</h3><p>${S.ev.d}</p>${S.ev.cat?`<p class="hint">${catHint(S.ev.cat)}</p>`:''}<div class="ch">${S.ev.mg?mgBtns():S.ev.c.map((c,i)=>`<button class="pick${c.rk?' risk':''}" data-c="${i}">${c.l}<small>${S.ev.bad?cfx(c):fx(c.e||{})}</small></button>`).join('')}</div></div>`}
  else if(S.phase=='mg'){const e=S.ev;
   h=`<p class="sub">도전 · ${MGN[e.mg]} 미니게임 · 난이도 ${dLab()}</p><h2>${e.t}</h2><div id="mgz"></div>`}
  else if(S.phase=='mgr'){const e=S.ev,R=S.mgr,r=e.res[R.g];
-  const r2=R.r||r;h=`<p class="sub">${e.t} · ${R.how}</p><h2 class="g${R.g}">${GN[R.g]}${R.crit?' · 대성공':''}</h2>${R.crit?'<p class="note">대성공! 보상이 2배가 됐다.</p>':''}${R.st>=2?`<p class="streak">연속 우수 이상 ${R.st}회${R.sb?` · 평판 보너스 +${R.sb}`:''}</p>`:''}<div>${Object.entries(r2).map(([k,v])=>{const good=(k=='fat'||k=='enemy')?v<0:v>0;return `<span class="chip ${good?'up':'dn'}">${NM[k]} ${v>0?'+':''}${v}</span>`}).join('')}</div>${R.pd?`<p class="note bad">진급 누락 · ${RK[S.rank+1]} 진급 심사가 ${R.pd}개월 늦어졌다</p>`:''}${isK()&&e.cat&&R.pv?`<p class="note${R.pv<0?' bad':''}">진급 실적 ${R.pv>0?'+':''}${R.pv} · 진급 확률 ${R.pv>0?'상승':'하락'}</p>`:''}${R.na?`<p class="note">훈장 수여: ${e.a}</p>`:''}<div class="ch"><button class="pick" data-mgok>확인</button></div>`}
+  const r2=R.r||r;h=`<p class="sub">${e.t} · ${R.how}</p><div class="stampw"><h2 class="g${R.g} stamp">${GN[R.g]}${R.crit?' · 대성공':''}</h2></div>${R.crit?'<p class="note">대성공! 보상이 2배가 됐다.</p>':''}${R.st>=2?`<p class="streak">연속 우수 이상 ${R.st}회${R.sb?` · 평판 보너스 +${R.sb}`:''}</p>`:''}<div>${Object.entries(r2).map(([k,v])=>{const good=(k=='fat'||k=='enemy')?v<0:v>0;return `<span class="chip ${good?'up':'dn'}">${NM[k]} ${v>0?'+':''}${v}</span>`}).join('')}</div>${R.pd?`<p class="note bad">진급 누락 · ${RK[S.rank+1]} 진급 심사가 ${R.pd}개월 늦어졌다</p>`:''}${isK()&&e.cat&&R.pv?`<p class="note${R.pv<0?' bad':''}">진급 실적 ${R.pv>0?'+':''}${R.pv} · 진급 확률 ${R.pv>0?'상승':'하락'}</p>`:''}${R.na?`<p class="note">훈장 수여: ${e.a}</p>`:''}<div class="ch"><button class="pick" data-mgok>확인</button></div>`}
  else if(S.phase=='end'){const ok=ncoOk();
   h=`<p class="sub">복무 18개월 완료</p><h2>전역 심사</h2><p>부사관(하사) 임관 요건</p><ul class="req"><li class="${S.rank==3?'up':'dn'}">${S.rank==3?'충족':'미달'} · 계급 병장</li>${Object.entries(NCO).map(([k,v0])=>{const v=v0-(AF('hb')>=30?5:0),p=S[k]>=v;return `<li class="${p?'up':'dn'}">${p?'충족':'미달'} · ${NM[k]} ${Math.round(S[k])} / ${v}</li>`}).join('')}</ul>
   <div class="ch"><button class="pick" data-end="nco" ${ok?'':'disabled'}>하사 임관<small>${ok?'현역부사관 지원 · 부사관학교 양성교육 후 임관':'요건 미달'}</small></button><button class="pick" data-end="out">만기 전역<small>${S.life}회차 인생을 마친다</small></button></div>`}
@@ -1564,12 +1676,14 @@ function modal(){
   <p>현재 ${rankName()}${O?' · '+post()+' · '+UNIT[S.unit].s:''} · 계급 ${Math.floor(S.gm/12)}년 ${S.gm%12}개월 · 만 ${age()}세 · ${caps()}${S.lt?'':' · 단기복무'}</p>
   ${Y.forced?`<div class="ch">${out}</div>`:O&&Y.rot?body:`<div class="ch">${body}</div>`}${Y.failed&&!BETA?'<div class="ch"><button class="pick" data-yr="rew">광고 보고 다시 도전<small>1년 전으로 회귀해 이번 해를 다시 산다 · 광고 (모의)</small></button></div>':''}${O&&S.orank>=6&&L.trueEnd&&!Y.forced&&!S.war?'<div class="ch"><button class="pick wr" data-war>전쟁을 일으킨다<small>진엔딩을 본 장군에게만 열리는 선택지 · 이번 생이 끝나고 전시 모드가 해금된다</small></button></div>':''}`}
  else if(S.phase=='done'){const e=S.end;
-  h=`<p class="sub">${S.life}회차 인생 종료</p><h2>${e.title}</h2><p>${e.txt}</p>${e.ending?`<div class="ev${e.ending=='e_true'?' rare':''}"><p class="tag">엔딩 · ${ENDS[e.ending][0]}</p><p>${tk(ENDS[e.ending][1])}</p>${e.first?'<p class="nar">정문을 나서는데, 낡은 수양록을 든 노인이 말을 걸었다. "또 보세, 젊은이."</p>':''}</div>`:''}
-  <ul class="req">${e.br.map(([n,v])=>`<li>${n} <b>+${v}</b></li>`).join('')}</ul>
-  <p class="note">계승 포인트 +${e.pts} · 누적 ${L.total}<br>다음 생부터 육군사관학교, 3사관학교, ROTC, 학사장교로 장교의 길을 고를 수 있다.</p>
+  h=`<div class="dhd"><div class="dpatch">${patch()}</div><div><p class="sub">${S.life}회차 인생 종료 · 전역 신고</p><h2>${e.title}</h2></div></div><p class="dtx">${e.txt}</p>${e.ending?`<div class="ev${e.ending=='e_true'?' rare':''}"><p class="tag">엔딩 · ${ENDS[e.ending][0]}</p><p>${tk(ENDS[e.ending][1])}</p>${e.first?'<p class="nar">정문을 나서는데, 낡은 수양록을 든 노인이 말을 걸었다. "또 보세, 젊은이."</p>':''}</div>`:''}
+  <ul class="req dbr">${e.br.map(([n,v],i)=>`<li style="animation-delay:${300+i*140}ms">${n} <b data-cu="${v}" data-pre="+" data-d="${300+i*140}">+${v}</b></li>`).join('')}</ul>
+  <div class="dtot" style="animation-delay:${400+e.br.length*140}ms"><small>계승 포인트</small><b data-cu="${e.pts}" data-pre="+" data-d="${400+e.br.length*140}">+${e.pts}</b></div>
+  <p class="note">누적 ${L.total}<br>다음 생부터 육군사관학교, 3사관학교, ROTC, 학사장교로 장교의 길을 고를 수 있다.</p>
   <div class="ch"><button class="pick" data-reb>환생하기<small>모든 능력치 +${bonus()}로 다시 태어난다</small></button></div>`}
  $('mbox').innerHTML=h;
  if(S.phase=='mg')startMG();
+ if(S.phase!=LCU){LCU=S.phase;if(['event','mgr','done'].includes(S.phase)){countUp();if(S.phase=='mgr'){const g=S.mgr.g;setTimeout(()=>{sfx(g==3?'big':g==2?'good':g==1?'blip':'bad');buzz(g>=2?[20,40,20]:40)},180)}}}
 }
 
 let BUSY=0;
@@ -1643,8 +1757,30 @@ document.addEventListener('keydown',e=>{if(e.target.id=='nmi'&&e.key=='Enter'){e
 document.addEventListener('change',e=>{if(e.target.id=='autoc'){S.auto=e.target.checked;if(S.auto&&S.phase=='plan')autoFill();render()}});
 const start=d=>{if(!(d&&d.m!=null)){try{const x=JSON.parse(localStorage.getItem('rk-save')||'null');if(x&&x.m!=null)d=x}catch(e){}}const ok=d&&d.m!=null&&d.plan&&d.temp&&d.career;S=ok?d:fresh();if(!ok)qLife();if(S.phase!='name')needName();if(!S.traits)S.traits=rollT();if(S.mos&&!MOS[S.mos])S.mos='inf';if(S.mos&&!S.unit)S.unit='rear';if(!S.sched)newMonth();render()};
 window.claude?.hot?.snapshot(()=>S);
+
+function titleSvg(){const D='#151a10',ln=(a,b,c,d,w)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${D}" stroke-width="${w}" stroke-linecap="round"/>`;
+ const sol=`<g fill="${D}">${ln(-7,-78,-9,-4,14)}${ln(7,-78,9,-4,14)}<rect x="-19" y="-8" width="18" height="9" rx="3"/><rect x="1" y="-8" width="20" height="9" rx="3"/>
+  <path d="M-21 -142Q0 -148 21 -142L17 -76H-17z"/><rect x="-18" y="-84" width="36" height="7" rx="2"/>${ln(-19,-134,-23,-84,11)}${ln(19,-136,42,-131,10)}${ln(42,-131,15,-160,9)}
+  <rect x="-5" y="-151" width="10" height="10"/><circle cx="0" cy="-158" r="10.5"/><path d="M-13 -160a13 12.5 0 0 1 26 0z"/><rect x="-15" y="-162" width="30" height="4.5" rx="2"/></g>`;
+ return `<svg viewBox="0 0 360 780" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="tsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232a44"/><stop offset=".5" stop-color="#5b3f55"/><stop offset=".72" stop-color="#b0645a"/><stop offset=".86" stop-color="#ec9e5e"/><stop offset="1" stop-color="#f7c97c"/></linearGradient><radialGradient id="tsun"><stop offset="0" stop-color="#fff2c2"/><stop offset=".45" stop-color="#ffd37a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd37a" stop-opacity="0"/></radialGradient></defs>
+ <rect width="360" height="780" fill="url(#tsk)"/><g class="t-stars">${[...Array(22)].map((_,i)=>`<circle cx="${(i*67)%350+6}" cy="${(i*41)%330+10}" r="${i%3?1:1.6}" fill="#fff" opacity="${.25+(i%4)*.15}"/>`).join('')}</g>
+ <g transform="translate(0 -96)"><circle class="t-sun" cx="210" cy="648" r="120" fill="url(#tsun)"/><circle class="t-sun" cx="210" cy="648" r="38" fill="#fff0c4"/>
+ <path d="M0 640L50 590 95 618 150 560 210 612 262 572 318 606 360 584V780H0z" fill="#6b4a52" opacity=".8"/>
+ <path d="M0 672L60 636 112 656 170 624 232 660 292 634 360 656V780H0z" fill="#3c3236"/>
+ <path d="M0 700Q180 690 360 700V780H0z" fill="${D}"/>
+ <g transform="translate(86 700)"><rect x="-2.5" y="-240" width="5" height="240" fill="${D}"/><circle cx="0" cy="-243" r="5.5" fill="${D}"/><g class="t-flag"><path d="M2 -234q22 -8 44 0t44 0v50q-22 8 -44 0t-44 0z" fill="${D}"/></g></g>
+ <g transform="translate(206 702)">${sol}</g></g><rect y="604" width="360" height="176" fill="${D}"/></svg>`}
+function titleRanks(){let s='';for(let k=0;k<4;k++)s+=`<g transform="translate(${18+k*34} 16)"><polygon class="t-st" style="animation-delay:${2.3+k*.16}s" points="${[...Array(10)].map((_,i)=>{const a=i*.6283-1.5708,R=i%2?5.2:13;return (R*Math.cos(a)).toFixed(1)+','+(R*Math.sin(a)).toFixed(1)}).join(' ')}" fill="#f3cf5a"/></g>`;
+ return `<svg viewBox="0 0 138 32" class="t-rk" aria-hidden="true">${s}</svg>`}
+function showTitle(){if(typeof document=='undefined'||$('title'))return;const o=document.createElement('div');o.id='title';
+ const best=L.best?`최고 기록 · ${L.best.t}`:'',lv=L.lives?`${L.lives}회차 인생까지 살았다`:'첫 입대를 기다리는 중';
+ o.innerHTML=`<div class="t-art">${titleSvg()}</div><div class="t-top"><h1><em class="t1">내 꿈은</em><br><span>대장</span></h1><p class="t-sub">육군 인생 시뮬레이션</p>${titleRanks()}</div>
+ <div class="t-bot"><p class="t-tap">화면을 눌러 입대하기</p><p class="t-meta">${lv}${best?' · '+best:''}</p><p class="t-ver">${((document.querySelector('#ver')||{}).textContent||'').replace(' beta','')}</p></div>`;
+ $('app').appendChild(o);
+ o.onclick=()=>{if(o.classList.contains('out'))return;sfx('big');buzz(20);o.classList.add('out');setTimeout(()=>{o.remove();requestAnimationFrame(tutTick)},650)}}
 const boot=()=>{applyTheme();try{Object.assign(L,JSON.parse(localStorage.getItem('rk-legacy')||'{}'))}catch(e){}L.ach=L.ach||[];L.ends=L.ends||[];L.cdx=L.cdx||{mos:[],omos:[],kp:[]};L.paths=L.paths||[];try{BGM.want=localStorage.getItem('rk-bgm')=='1'}catch(e){}
  window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+ if(!/[?#&]nt\b/.test(location.href))showTitle();
  if(BETA)L.member=false;else if(window.Native&&window.Native.isNative)Native.isMember().then(m=>{if(m!==L.member){L.member=m;saveL();render()}}).catch(()=>{})};
 (window.Native&&window.Native.ready?window.Native.ready:Promise.resolve()).then(boot,boot);
 }
