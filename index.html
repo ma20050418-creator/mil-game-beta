@@ -138,16 +138,16 @@ html,body{height:100%}body{overflow:hidden;background:light-dark(#cfc8b0,#0e100b
 <div id="scene"><div id="scbg"></div><div class="bub" id="sbub"><small id="avn"></small><p id="say"></p></div><button id="avw" aria-label="캐릭터 혼잣말 듣기"></button></div>
 <div id="ms"></div><div id="debs"></div>
 <div id="sched" class="sch"></div>
-<div id="tmis" class="tmis"></div><div id="slots"></div>
+<div id="astop" class="astop"></div><div id="rgoal" class="rgoal"></div><div id="tmis" class="tmis"></div><div id="slots"></div>
 <div id="acts"></div><div id="ainfo"></div>
 <div class="arow"><button id="autob">자동 선택</button><label><input type="checkbox" id="autoc"> 매달 자동</label><button id="ffb" hidden>연말까지 자동</button></div>
 </section>
 <section class="view" id="v-stat"><div class="card"><h2>실적 · 진급 전망</h2><div id="perf"></div></div><div class="card"><h2>능력치</h2><p id="who"></p><div id="stats"></div><div id="fat"></div><p class="hint" id="tick"></p></div><div class="card"><h2>성격</h2><div id="trt"></div><button id="ren">이름 바꾸기</button></div></section>
 <section class="view" id="v-coh"><div class="card"><h2>동기 현황</h2><div id="coh"></div></div><div class="card"><h2>인물 관계</h2><div id="rel"></div></div></section>
-<section class="view" id="v-log"><div class="card"><h2>수양록</h2><ul id="log"></ul><div class="foot"><span class="hint">ver 0.12.0 beta</span><button id="reset">처음부터</button></div></div></section>
+<section class="view" id="v-log"><div class="card"><h2>수양록</h2><ul id="log"></ul><div class="foot"><span class="hint">ver 0.13.0 beta</span><button id="reset">처음부터</button></div></div></section>
 <section class="view" id="v-ach"><div class="card"><h2>경로별 최고 계급</h2><div id="pbest"></div></div><div class="card"><h2>훈장 · 도감</h2><div id="ach"></div><p class="hint" id="leg"></p></div><div class="card" id="devcard"><h2>개발자 테스트</h2><p class="hint">진엔딩과 악몽을 건너뛰고 전시 모드를 바로 시작합니다. 전시 모드 해금 기록이 남고, 진행 중인 판은 새 판으로 바뀝니다.</p><button id="devwar">전시 모드 바로 해보기</button><button id="devkma">육사 해금 (테스트)</button><div class="devt"><button id="mtog"></button></div><p class="hint">베타 버전: 광고·멤버십 기능이 없습니다. 진급 확률과 계산 근거는 모두 공개됩니다.</p></div></section>
 </main>
-<div id="gobar"><button id="go" disabled>행동 4개를 선택</button></div>
+<div id="gobar"><button id="asv" hidden>자동 복무<small>중요한 달까지</small></button><button id="go" disabled>행동 4개를 선택</button></div>
 <nav id="tabs">
 <button data-tab="home" class="on"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>계획</button>
 <button data-tab="stat"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>능력치</button>
@@ -282,6 +282,17 @@ html.war #acts,#acts:has(> :nth-child(6)){grid-template-columns:repeat(3,minmax(
 .tmh small{display:block;color:var(--mut);font-size:11.5px}.tmh b{font-size:15px}
 .tmis p{margin:6px 0 4px;font-size:13.5px;line-height:1.5}.tmis ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mut)}
 .tmis li.ok{color:var(--ol);font-weight:700}.tmis li em{font-style:normal;font-size:12px;opacity:.8}.tmis .pick{width:100%;margin-top:6px}
+.tqs{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.tq{font-size:12.5px;padding:3px 8px;border-radius:8px;background:var(--bg);color:var(--mut)}
+.tq.done{background:light-dark(#e3ead0,#2b311f);color:var(--ol);font-weight:700}.tq.now{background:#c9a227;color:#1c2113;font-weight:700}
+.tok{margin:6px 0 0!important;color:var(--ol);font-weight:700}
+.tgo{animation:tgo 1s ease-in-out infinite;position:relative;z-index:1}@keyframes tgo{50%{box-shadow:0 0 0 4px #f2cf62}}
+#tabs button:disabled{opacity:.35}#autob:disabled,#autoc:disabled{opacity:.4}
+#gobar{display:flex;gap:8px}#gobar #go{flex:1}
+#asv{flex:none;min-width:104px;min-height:52px;border:0;border-radius:12px;background:var(--pn);box-shadow:inset 0 0 0 2px var(--ol),0 3px 0 var(--ln);color:var(--ol);font-weight:700;font-size:14.5px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+#asv small{font-size:11px;font-weight:400;color:var(--mut)}#asv[hidden]{display:none}#asv:active{transform:translateY(2px)}
+.astop:empty,.rgoal:empty{display:none}.astop{margin:0 0 10px;background:light-dark(#fde7d9,#3a2418);border-left:4px solid var(--ac);border-radius:8px;padding:8px 12px;font-size:13.5px}.astop b{color:var(--ac);margin-right:4px}
+.rgoal{margin:0 0 10px;background:var(--pn);border-radius:12px;padding:9px 12px;box-shadow:0 2px 0 var(--ln)}.rgh{display:flex;align-items:baseline;gap:8px}.rgh b{font-size:14.5px}.rgh small{color:var(--mut);font-size:11.5px}
+.rgoal ul{list-style:none;margin:5px 0 0;padding:0;display:grid;gap:2px;font-size:13px;color:var(--mut)}.rgoal li.ok{color:var(--ol);font-weight:700}.rgoal li em{font-style:normal;font-size:12px;opacity:.8}
 </style>
 <button id="setb" aria-label="설정"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 2.5h3.4l.5 2.6 2 .9 2.2-1.5 2.4 2.4-1.5 2.2.9 2 2.6.5v3.4l-2.6.5-.9 2 1.5 2.2-2.4 2.4-2.2-1.5-2 .9-.5 2.6h-3.4l-.5-2.6-2-.9-2.2 1.5-2.4-2.4 1.5-2.2-.9-2-2.6-.5v-3.4l2.6-.5.9-2-1.5-2.2 2.4-2.4 2.2 1.5 2-.9z" fill="#8f9396" stroke="#1b1d12" stroke-width="1.4" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.4" fill="#f4f1e4" stroke="#1b1d12" stroke-width="1.4"/></svg></button>
 <button id="bell" aria-label="알림">🔔<span id="bellc" hidden></span></button>
@@ -578,7 +589,8 @@ function newMonth(){const pm=pmon();let s;
  else if(pm==6)s={t:'유격 대비',d:'이번 달에는 유격 훈련이 있다.',f:['pt','pt']};
  else if(pm==7)s={t:'연합연습 기간',d:'을지 자유의 방패 연습이 있는 달이다.',f:['duty','duty']};
  else{const pool=S.unit=='front'?[...SCHED,SCHED[3],SCHED[3],{t:'경계 태세 강화',d:'경계가 강화됐다. 근무 투입이 늘어난다.',f:['duty','duty','pt']}]:SCHED;s=pool[Math.floor(Math.random()*pool.length)]}
- S.sched={t:s.t,d:s.d,f:[...s.f]};S.plan=[...s.f];if(S.auto)autoFill()}
+ if(S.tut&&S.career=='enl'&&S.m>0)s={t:'교관 미션 기간',d:'튜토리얼 중에는 고정 칸이 없다. 교관 미션대로 채우자.',f:[]};
+ S.sched={t:s.t,d:s.d,f:[...s.f]};S.plan=[...s.f];if(S.auto&&!S.tut)autoFill()}
 function target(){
  if(isO()){const t={...(OREQ[S.orank]||{ldr:95,rep:95})};if(!S.lt){t.skl=Math.max(t.skl||0,40);t.rep=Math.max(t.rep||0,40)}return k=>t[k]||0}
  if(isN()){const t={...(NREQ[S.nrank]||{ldr:92,rep:92})};if(!S.lt){t.skl=Math.max(t.skl||0,55);t.rep=Math.max(t.rep||0,55)}return k=>t[k]||0}
@@ -834,7 +846,7 @@ function adWatch(label,cb){if(window.Native&&window.Native.isNative){Native.show
 const o=document.createElement('div');o.id='ad';let n=5;o.innerHTML=`<div class="adb"><p class="tag">광고 (모의)</p><h3>${label}</h3><p id="adt">광고 시청 중 · ${n}초</p><p class="hint">출시 버전에서는 보상형 광고 SDK로 교체</p></div>`;$('app').appendChild(o);
  const iv=setInterval(()=>{n--;const t=document.getElementById('adt');if(t)t.textContent=n>0?`광고 시청 중 · ${n}초`:'보상 지급!';if(n<=0){clearInterval(iv);setTimeout(()=>{o.remove();sfx('good');cb()},400)}},1000)}
 let PV={},TAB='home',LPH='',PVL=0;
-function setTab(t){TAB=t;if(t=='stat'&&S&&S.tut)S.tutStat=1;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id=='v-'+t));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab==t));$('gobar').hidden=t!='home';$('v-'+t).scrollTop=0}
+function setTab(t){TAB=t;if(t=='stat'&&S&&S.tut)S.tutStat=1;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id=='v-'+t));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab==t));$('gobar').hidden=t!='home';$('v-'+t).scrollTop=0;if(typeof tutTick=='function')requestAnimationFrame(tutTick)}
 function render(){
  maybeStory();
  const tr=S.phase=='train'||S.phase=='mos',N=isN(),O=isO(),K=N||O,C=S.career=='cad';
@@ -867,7 +879,7 @@ function render(){
  $('sched').innerHTML=`<b>이번 달 방침 · ${sc.t}</b><span>${sc.d}${sc.f.length?' '+Object.entries(fc).map(([id,n])=>`${an(ACT.find(a=>a.id==id))} ${n}주`).join(', ')+' 고정.':''}</span>`;
  const nw=S.plan.length>PVL&&S.phase=='plan'?S.plan.length-1:-1;PVL=S.plan.length;
  $('slots').innerHTML=[0,1,2,3].map(i=>{const a=ACT.find(x=>x.id==S.plan[i]),lk=i<sc.f.length;return `<button class="slot${a?' on':''}${lk?' lock':''}${i==nw&&!lk?' nw':''}" data-s="${i}" ${a&&!lk?'':'disabled'}><small>${i+1}주${lk?' · 고정':''}</small>${a?aico(a)+`<b>${asn(a)}</b>`:'<em>—</em>'}</button>`}).join('');
- $('autob').disabled=full;$('autoc').checked=!!S.auto;$('ffb').hidden=!K;
+ $('autob').disabled=full;$('autoc').checked=!!S.auto;$('ffb').hidden=true;$('asv').hidden=!K||S.phase!='plan';$('asv').disabled=S.phase!='plan';rgCheck();$('rgoal').innerHTML=K?rgHtml():'';$('astop').innerHTML=K&&S.astop&&S.phase=='plan'?`<b>자동 복무 멈춤</b> ${S.astop}`:'';
  $('go').disabled=!full;
  $('tmis').innerHTML=S.war?'':S.tut&&S.phase=='plan'?misHtml():S.tutFin?finHtml():'';
  $('go').textContent=full?(K?`${CAR[S.career]} ${Math.floor(S.nm/12)+1}년차 ${S.nm%12+1}개월째 진행`:`${S.m+1}개월차 진행`):`행동 ${4-S.plan.length}개 더 선택`;
@@ -888,7 +900,7 @@ ST.forEach(([k])=>PV[k]=S[k]);
   $('sched').innerHTML=`<b>${S.sched.t}</b><span>${S.sched.d}</span><div class="wt"><i id="wtb"></i></div><small id="wtt"></small>`;$('next').classList.add('alert');setTimeout(wTimer,0);$('go').disabled=!fl;
   $('go').textContent=fl?`${w.turn+1}주차 작전 개시`:`명령 ${4-S.plan.length}개 더 선택`;
   $('next').textContent=`전시 모드 · 12주를 버텨라 · 생존 병력 ${Math.round(w.troops/100)}% · 구조 ${w.civ.toLocaleString()}명`;
-  $('cal').textContent=`전시 ${Math.min(w.turn+1,12)}주차 · 사단장 · 만 ${age()}세`;$('who').textContent=`${S.life}회차 · 전시 모드 · 사단장`;$('ffb').hidden=true;$('autob').hidden=true;document.querySelector('.arow label').style.display='none'}
+  $('cal').textContent=`전시 ${Math.min(w.turn+1,12)}주차 · 사단장 · 만 ${age()}세`;$('who').textContent=`${S.life}회차 · 전시 모드 · 사단장`;$('ffb').hidden=true;$('asv').hidden=true;$('rgoal').innerHTML='';$('astop').innerHTML='';$('autob').hidden=true;document.querySelector('.arow label').style.display='none'}
  else{$('next').classList.remove('alert');$('autob').hidden=false;document.querySelector('.arow label').style.display=''}
  modal();
  checkAch();
@@ -936,10 +948,10 @@ function advance(){if(S.war)return wAdvance();
  S.res={say,head:K?`${CAR[S.career]} ${yr()}년차 · ${pm+1}월 결산`:`${S.m}개월차 결산 · ${cal(S.m-1)}`,title:promo?`${RK[S.rank]} 진급`:'한 달이 지났다',diff,notes};
  let bp;const rp=RARE.filter(e=>!e.w||e.w(S));
  if((S.tut||S.tutFin)&&TEV[S.m]&&!S.career.startsWith('n'))S.ev=TEV[S.m]();
- else if(SEASON[pm])S.ev=mkEv(SEASON[pm]);
+ else if(SEASON[pm]){S.ev=mkEv(SEASON[pm]);if(K)S.ev.d+=O?(S.orank>=4?' 이번엔 훈련 통제관으로 부대 전체를 지휘한다.':' 이번엔 부대를 이끄는 지휘관 입장이다.'):' 이번엔 분대원을 이끄는 입장이다.'}
  else if(!S.war&&S.career!='cad'&&Math.random()<.16*(hasT('lucky')?.7:1)&&(bp=BAD.filter(e=>(!e.w||e.w(S))&&!(S.badT&&S.badT[e.t]!=null&&(S.nm||S.m)-S.badT[e.t]<12))).length){const e=bp[Math.floor(Math.random()*bp.length)];S.badT=S.badT||{};S.badT[e.t]=S.nm||S.m;S.ev={t:e.t,d:e.d,c:e.c,bad:1};S.flags.bad=1}
  else if(Math.random()<.05*(hasT('lucky')?2:1)&&rp.length){const e=rp[Math.floor(Math.random()*rp.length)];S.ev={t:e.t,d:e.d,c:e.c,rare:1};S.flags.rare=1;toast('희귀 이벤트 발생')}
- else{S.evT=S.evT||{};const sp=SEV.filter(e=>e.src==srcOf(S)&&(!e.w||e.w(S))&&!(S.evT[e.t]!=null&&S.nm-S.evT[e.t]<e.cd)),pool=EV.filter(e=>(O?(e.off||e.all):N?!ENONLY.has(e.t)&&!e.off:!e.nco&&!e.off)&&(!e.w||e.w(S))).concat(K?sp:[]),e=pool[Math.floor(Math.random()*pool.length)],r=e.r?e.r(S):e;S.ev=e.mg?mkEv(e):{t:e.t,d:r.d,c:[...r.c,...(TOPT[e.t]||[]).filter(([k])=>hasT(k)).map(([k,c])=>({...c,l:`[${TRAITS[k].n}] ${c.l}`}))],src:e.src};if(e.src)S.evT[e.t]=S.nm}
+ else{S.evT=S.evT||{};const sp=SEV.filter(e=>e.src==srcOf(S)&&(!e.w||e.w(S))&&!(S.evT[e.t]!=null&&S.nm-S.evT[e.t]<e.cd)),pool0=EV.filter(e=>(O?(e.off||e.all):N?!ENONLY.has(e.t)&&!e.off:!e.nco&&!e.off)&&(!e.w||e.w(S))).concat(K?sp:[]),now=K?S.nm:S.m,gap=K?18:5,S_seen=(S.seen=S.seen||{}),pool1=pool0.filter(e=>S_seen[e.t]==null||now-S_seen[e.t]>=gap),pool=pool1.length?pool1:pool0,e=pool[Math.floor(Math.random()*pool.length)],r=e.r?e.r(S):e;S_seen[e.t]=now;S.ev=e.mg?mkEv(e):{t:e.t,d:r.d,c:[...r.c,...(TOPT[e.t]||[]).filter(([k])=>hasT(k)).map(([k,c])=>({...c,l:`[${TRAITS[k].n}] ${c.l}`}))],src:e.src};if(e.src)S.evT[e.t]=S.nm}
  S.phase='event';render();
 }
 
@@ -996,59 +1008,97 @@ function medalsHtml(){return MCAT.map(c=>{const names=c[0]=='life'?ACHS.map(a=>a
  return `<div class="mcat"><div class="mch"><b>${c[1]}</b><small>${c[2]}</small><em>${got}/${names.length}</em></div><div class="mgrid">${names.map(n=>{const g=L.ach.includes(n);return `<button class="md${g?' on':''}${S.ach.includes(n)?' now':''}${S.title==n?' eq':''}" data-ad="${n}" aria-label="${g?n:'미획득 훈장'}">${medalSvg(n,g)}<span>${g?n:'???'}</span></button>`}).join('')}</div></div>`}).join('')}
 const RECW=[['종합 최강','보너스 합이 가장 크다',{str:1,skl:1,ldr:1,men:1,rep:1}],['장교 진급형','리더십·주특기·평판 위주',{ldr:1.6,skl:1.3,rep:1.3,str:.5,men:.6}],['체력·특수전형','체력 위주 · 특전사, 707 지원 조건',{str:2.2,men:.8,ldr:.5,skl:.4,rep:.3}]];
 function recTitles(){const used=new Set(),out=[];for(const i of [2,1,0]){const [lab,why,w]=RECW.at(i);let best=null,bv=-1;for(const n of L.ach){if(used.has(n))continue;const A=ACHS.find(a=>a[0]==n);if(!A||!A[3])continue;const v=Object.entries(A[3]).reduce((s,[k,x])=>s+x*(w[k]||0),0);if(v>bv){bv=v;best=A}}if(best){used.add(best[0]);out.push([lab,why,best,i])}}return out.sort((x,y)=>x[3]-y[3])}
-// ── 튜토리얼: 교관 미션을 따라 상병까지 ──
+// ── 튜토리얼: 교관 미션을 그대로 따라 상병까지 ──
 const TMIS=[
- {need:{pt:2,rest:1},t:'첫 달 · 몸 만들기',x:'일병이 되려면 체력이 기본이다. 고정된 일과 말고 남은 3칸에 「단련」 2칸, 「정비」 1칸을 넣어 봐.'},
- {need:{rest:1},t:'피로 관리',x:'피로가 쌓였지? 피로가 70을 넘으면 성장이 절반으로 줄고 100이면 다친다. 「정비」를 1칸 이상 넣고 나머지는 자유다.'},
- {need:{duty:1},tab:1,t:'진급 요건 확인',x:'일병 축하한다! 다음 목표는 8개월차 상병 진급이다. 아래 「능력치」 탭에서 빨간 눈금(진급 요건)을 확인하고 와. 평판을 위해 「일과」도 1칸 이상.'},
- {need:{study:2},t:'사격 측정 대비',x:'다음 달에 사격 측정이 있다. 「공부」 2칸으로 주특기를 올려 두자. 주특기가 높을수록 미니게임이 쉬워진다.'},
- {need:{bond:1},t:'전우 챙기기',x:'혼자 잘한다고 다가 아니다. 「교류」 1칸으로 멘탈과 리더십을 챙기자. 다음 달엔 병기본 평가가 있다.'},
- {free:1,fat:70,t:'스스로 짜 보기',x:'이번엔 네가 직접 4칸을 짜 봐. 조건은 하나, 한 달 뒤 피로가 70을 넘지 않게. 다음 달엔 체력 측정이 있다.'},
- {auto:1,t:'자동 선택 써 보기',x:'「자동 선택」을 눌러 봐. 진급 요건과 피로를 보고 알아서 채워 준다. 바쁠 땐 「매달 자동」을 켜 둬도 된다.'},
- {free:1,t:'상병 심사 직전',x:'이번 달을 보내면 상병 심사다. 요건은 체력 25, 평판 20. 마음대로 짜서 보내 봐.'}];
+ {seq:['pt','pt','rest'],t:'첫 달 · 몸 만들기',x:'일병이 되려면 체력이 기본이다. 1주 일과는 고정. 남은 칸에 「단련」, 「단련」, 「정비」 순서로 넣자. 정비는 피로를 크게 내린다.'},
+ {seq:['rest','duty','pt','bond'],t:'피로 관리',x:'피로가 쌓였다. 피로가 70을 넘으면 성장이 절반, 100이면 부상이다. 먼저 「정비」로 피로를 내리고 일과, 단련, 교류 순서로 채우자.'},
+ {tab:1,seq:['duty','duty','bond','rest'],t:'진급 요건 확인',x:'일병 축하한다! 다음 목표는 8개월차 상병이다. 먼저 「능력치」 탭에서 빨간 눈금(진급 요건)을 보고 오자. 그다음 평판을 위해 「일과」 2칸.'},
+ {seq:['study','study','duty','rest'],t:'사격 측정 대비',x:'다음 달에 사격 측정이 있다. 「공부」 2칸으로 주특기를 올려 두자. 주특기가 높을수록 미니게임이 쉬워진다.'},
+ {seq:['bond','pt','duty','rest'],t:'전우 챙기기',x:'혼자 잘한다고 다가 아니다. 「교류」로 멘탈과 리더십을 챙기자. 다음 달엔 병기본 평가가 있다.'},
+ {seq:['pt','pt','rest','duty'],t:'체력 측정 대비',x:'다음 달엔 체력 측정이다. 「단련」 2칸으로 대비하되, 피로가 70을 넘지 않게 「정비」를 끼워 넣자.'},
+ {auto:1,t:'자동 선택 써 보기',x:'「자동 선택」을 눌러 보자. 진급 요건과 피로를 보고 4칸을 알아서 채워 준다. 바쁠 땐 나중에 「매달 자동」을 켜 둬도 된다.'},
+ {seq:['duty','pt','rest','bond'],t:'상병 심사 직전',x:'마지막 달이다. 이번 달을 보내면 상병 심사다(체력 25, 평판 20). 순서대로 채우고 보내자.'}];
+const TMv=()=>TMIS.at(Math.min(S.m,7));
 const projF=()=>S.plan.reduce((f,id)=>{const a=ACT.find(x=>x.id==id);return Math.max(0,Math.min(100,f+(a?a.f:0)))},S.fat);
-function misState(){const M=TMIS.at(Math.min(S.m,7)),it=[],cnt={};S.plan.forEach(id=>cnt[id]=(cnt[id]||0)+1);
- for(const [id,n] of Object.entries(M.need||{})){const a=ACT.find(x=>x.id==id);it.push({l:`${asn(a)} ${n}칸`,ok:(cnt[id]||0)>=n,v:`${Math.min(cnt[id]||0,n)}/${n}`})}
- if(M.tab)it.unshift({l:'능력치 탭 확인',ok:!!S.tutStat});
- if(M.auto)it.push({l:'자동 선택 누르기',ok:!!S.tutAuto});
- if(M.fat)it.push({l:`예상 피로 ${M.fat} 이하`,ok:projF()<=M.fat,v:String(Math.round(projF()))});
- it.push({l:'4칸 모두 채우기',ok:S.plan.length>=4,v:`${S.plan.length}/4`});return {M,it,ok:it.every(x=>x.ok)}}
-function misHtml(){const {M,it}=misState(),p=PPL.sr;return `<div class="tmh"><span class="fc" style="background:${p.c}">${p.n[0]}</span><div><small>교관 미션 ${Math.min(S.m,7)+1}/8 · ${p.n} ${p.r}</small><b>${M.t}</b></div></div><p>${M.x}</p><ul>${it.map(x=>`<li class="${x.ok?'ok':''}">${x.ok?'✔':'○'} ${x.l}${x.v?` <em>${x.v}</em>`:''}</li>`).join('')}</ul>`}
+function nextAct(){if(!S.tut||S.phase!='plan')return null;const M=TMv();if(M.auto||(M.tab&&!S.tutStat))return null;return (M.seq||[]).at(S.plan.length-S.sched.f.length)||null}
+function misState(){const M=TMv(),it=[];if(M.tab)it.push({l:'능력치 탭 확인',ok:!!S.tutStat});if(M.auto)it.push({l:'자동 선택 누르기',ok:!!S.tutAuto});
+ const ok=it.every(x=>x.ok)&&S.plan.length>=4;return {M,it,ok}}
+function misHtml(){const {M,it}=misState(),p=PPL.sr,f=S.sched.f.length,nx=nextAct();
+ const chips=(M.seq||[]).map((id,i)=>{const a=ACT.find(x=>x.id==id),st=S.plan.length-f>i?'done':nx&&S.plan.length-f==i?'now':'';return `<span class="tq ${st}">${i+f+1}주 ${asn(a)}${st=='done'?' ✔':st=='now'?' ◀':''}</span>`}).join('');
+ return `<div class="tmh"><span class="fc" style="background:${p.c}">${p.n[0]}</span><div><small>교관 미션 ${Math.min(S.m,7)+1}/8 · ${p.n} ${p.r}</small><b>${M.t}</b></div></div><p>${M.x}</p>${it.length?`<ul>${it.map(x=>`<li class="${x.ok?'ok':''}">${x.ok?'✔':'○'} ${x.l}</li>`).join('')}</ul>`:''}${chips?`<div class="tqs">${chips}</div>`:''}${S.plan.length>=4?`<p class="tok">예상 피로 ${Math.round(projF())} · 준비 완료! 「한 달 보내기」를 누르자.</p>`:''}`}
 const finHtml=()=>`<div class="tmh"><span class="fc" style="background:${PPL.sr.c}">${PPL.sr.n[0]}</span><div><small>튜토리얼 완료 · 훈장 「교육 수료」</small><b>이제 너도 고참이다</b></div></div><p>상병까지 잘 따라왔다. 이제부터는 자유 복무다. 병장이 되고 요건을 채우면 부사관 임관 기회가 온다. 전역하면 환생해서 장교의 길도 열린다.</p><button class="pick" id="tfin">자유 복무 시작</button>`;
-const TEV={1:()=>{const e=EV.find(x=>x.t=='당직 근무 추가');return {t:e.t,d:e.d,c:e.c}},2:()=>{const e=EV.find(x=>x.t=='가족 면회');return {t:e.t,d:e.d,c:e.c}},
- 3:()=>{const e=BAD.find(x=>x.t=='독감 확산');return {t:e.t,d:e.d,c:e.c,bad:1}},4:()=>mkEv(EV.find(x=>x.t=='사격 측정')),5:()=>mkEv(EV.find(x=>x.t=='병기본 평가')),6:()=>mkEv(EV.find(x=>x.t=='체력 측정')),
- 7:()=>{const e=RARE.find(x=>x.t=='위문 공연 맨 앞줄')||RARE[0];return {t:e.t,d:e.d,c:e.c,rare:1}},
- 8:()=>({t:'상병 진급 축하',d:'맞선임 박태식이 PX에서 냉동을 잔뜩 사 왔다. "이제 너도 고참이다. 후임들 잘 챙겨라."',c:[{l:'"감사합니다, 형님!"',e:{men:6,ldr:2}}]})};
+const TEV={1:()=>{const e=EV.find(x=>x.t=='당직 근무 추가');return {t:e.t,d:e.d,c:e.c,tp:0,tx:'첫 이벤트다. 이번엔 이 선택지를 골라 보자. 이벤트마다 선택에 따라 능력치가 바뀐다.'}},
+ 2:()=>{const e=EV.find(x=>x.t=='가족 면회');return {t:e.t,d:e.d,c:e.c,tp:0,tx:'가족 면회다. 멘탈이 크게 오르는 선택지를 골라 보자.'}},
+ 3:()=>{const e=BAD.find(x=>x.t=='독감 확산');return {t:e.t,d:e.d,c:e.c,bad:1,tp:0,tx:'「위기」 이벤트다. 점선 버튼은 성공 확률이 있는 도박이다. 튜토리얼에선 실패해도 진급이 늦어지지 않으니 한번 걸어 보자.'}},
+ 4:()=>({...mkEv(EV.find(x=>x.t=='사격 측정')),tp:0,tx:'미니게임이다. 「도전」은 직접 쏘고, 「랜덤」은 능력치로 판정한다. 이번엔 직접 도전해 보자. 떨어져도 괜찮다.'}),
+ 5:()=>({...mkEv(EV.find(x=>x.t=='병기본 평가')),tp:0,tx:'병기본 평가다. 화면에 나오는 순서대로 절차를 누르면 된다. 도전해 보자.'}),
+ 6:()=>({...mkEv(EV.find(x=>x.t=='체력 측정')),tp:0,tx:'체력 측정이다. 움직이는 막대를 칸 안에서 멈추면 된다. 도전해 보자.'}),
+ 7:()=>{const e=RARE.find(x=>x.t=='위문 공연 맨 앞줄')||RARE[0];return {t:e.t,d:e.d,c:e.c,rare:1,tp:0,tx:'희귀 이벤트! 가끔 이런 행운이 온다. 골라 보자.'}},
+ 8:()=>({t:'상병 진급 축하',d:'맞선임 박태식이 PX에서 냉동을 잔뜩 사 왔다. "이제 너도 고참이다. 후임들 잘 챙겨라."',c:[{l:'"감사합니다, 형님!"',e:{men:6,ldr:2}}],tp:0,tx:'상병 진급을 축하하는 자리다.'})};
 const PL=()=>S.phase=='plan'&&TAB=='home';
+const evTp=()=>(S.tut||S.tutFin)&&S.phase=='event'&&S.ev&&S.ev.tp!=null;
 const TUT=[
- {id:'train',t:'#mbox',w:()=>S.phase=='train',x:'훈련소 5주. 매주 하나씩 고르면 숨겨진 기질로 쌓여 자대 보직이 정해진다. 정답은 없으니 마음 가는 대로 골라 보자.'},
- {id:'scene',t:'#scene',w:()=>PL()&&S.m==0,x:'자대 생활관이다. 가운데가 내 캐릭터. 누르면 혼잣말을 하고, 표정은 멘탈과 피로에 따라 바뀐다.'},
+ {id:'train',t:'#mbox',w:()=>S.phase=='train',x:'훈련소 5주. 매주 하나씩 고르면 숨겨진 기질로 쌓여 자대 보직이 정해진다. 여기는 정답이 없으니 마음 가는 대로 골라 보자.'},
+ {id:'scene',t:'#scene',w:()=>PL()&&S.m==0,x:'자대 생활관이다. 가운데가 내 캐릭터. 표정은 멘탈과 피로에 따라 바뀐다.'},
  {id:'stats',r:'scene',t:'#ms',w:()=>PL()&&S.m==0,x:'능력치 6개. 진급 요건에 쓰인다. 피로는 행동할수록 쌓인다.'},
- {id:'mis',r:'stats',t:'#tmis',w:()=>PL()&&S.m==0,x:'교관 미션이다. 상병이 될 때까지 매달 이 카드의 지시를 따라 하면 된다. 체크가 모두 켜져야 한 달을 보낼 수 있다.'},
- {id:'acts',r:'mis',t:'#acts',w:()=>PL()&&S.m==0,wait:()=>misState().ok,x:'행동 타일을 눌러 미션대로 칸을 채우자. 잘못 넣었으면 위의 칸을 누르면 빠진다. 누른 행동의 효과는 아래 창에 나온다.'},
- {id:'go',r:'acts',t:'#go',w:()=>PL()&&S.m==0&&misState().ok,wait:()=>S.phase!='plan',x:'미션 완료! 이 버튼으로 한 달을 보내자.'},
- {id:'result',r:'go',t:'#mbox',w:()=>S.phase=='event',x:'한 달의 결과와 이번 달 이벤트가 이 창에 나온다. 선택지를 골라 마무리하면 다음 달 계획으로 돌아간다.'},
- {id:'fat',r:'result',t:'#ms .m:last-child',w:()=>PL()&&S.m==1,x:'피로가 올랐다. 피로는 행동마다 쌓이고 「정비」로 내린다.'},
- {id:'stab',r:'fat',t:'#tabs [data-tab=stat]',w:()=>PL()&&S.m==2&&!S.tutStat,wait:()=>!!S.tutStat,x:'「능력치」 탭을 눌러 진급 요건을 확인해 보자.'},
- {id:'stab2',r:'stab',t:'#stats',w:()=>TAB=='stat'&&S.phase=='plan',x:'빨간 눈금이 다음 진급 요건이다. 확인했으면 아래 「계획」 탭으로 돌아가자.'},
- {id:'risk',t:'#mbox .ch',w:()=>S.phase=='event'&&S.ev&&S.ev.bad,x:'「위기」 이벤트다. 점선 버튼은 성공 확률이 있는 도박이다. 확실히 조금 잃을지, 걸어 볼지 골라 보자.'},
- {id:'mg',t:'#mbox .ch',w:()=>S.phase=='event'&&S.ev&&S.ev.mg,x:'미니게임이다. 「도전」은 직접 하고 「랜덤」은 능력치로 판정한다. 튜토리얼 중엔 떨어져도 진급이 늦어지지 않으니 도전해 보자!'},
- {id:'autob',t:'#autob',w:()=>PL()&&S.tut&&S.m==6&&!S.tutAuto,wait:()=>!!S.tutAuto,x:'「자동 선택」을 눌러 보자.'},
- {id:'fin',t:'#tmis',w:()=>PL()&&S.tutFin,x:'튜토리얼 완료! 소리와 진동은 오른쪽 위 톱니바퀴 설정에서 바꿀 수 있다.'}];
+ {id:'mis',r:'stats',t:'#tmis',w:()=>PL()&&S.m==0,x:'교관 미션이다. 상병이 될 때까지 매달 이 카드가 할 일을 정해 준다. 지금 할 수 있는 버튼만 켜지고 나머지는 잠긴다.'},
+ {id:'stab',live:1,t:'#tabs [data-tab=stat]',w:()=>S.tut&&PL()&&TMv().tab&&!S.tutStat,x:()=>'「능력치」 탭을 눌러 진급 요건을 확인하자.'},
+ {id:'stab2',t:'#stats',w:()=>S.tut&&TAB=='stat'&&S.phase=='plan',x:'빨간 눈금이 다음 진급 요건이다. 상병이 되려면 체력 25, 평판 20이 필요하다.'},
+ {id:'home',live:1,r:'stab2',t:'#tabs [data-tab=home]',w:()=>S.tut&&TAB=='stat'&&S.phase=='plan',x:()=>'확인했으면 「계획」 탭으로 돌아가자.'},
+ {id:'pick',live:1,r:'mis',t:()=>`#acts [data-a="${nextAct()}"]`,w:()=>PL()&&!!nextAct(),x:()=>{const a=ACT.find(x=>x.id==nextAct()),i=S.plan.length-S.sched.f.length+1,n=TMv().seq.length;return `「${an(a)}」를 누르자 (${i}/${n}). ${afx(a).map(([k,n2,g])=>`${SN2[k]} ${n2>0?'▲':'▼'}`).join(' ')}`}},
+ {id:'autob',live:1,t:'#autob',w:()=>S.tut&&PL()&&TMv().auto&&!S.tutAuto,x:()=>'「자동 선택」을 누르자.'},
+ {id:'go',live:1,r:'mis',t:'#go',w:()=>S.tut&&PL()&&misState().ok,x:()=>`4주가 다 찼다. 「한 달 보내기」를 누르자. (예상 피로 ${Math.round(projF())})`},
+ {id:'ev',live:1,t:()=>`#mbox [data-c="${S.ev.tp}"]`,w:()=>evTp(),x:()=>S.ev.tx||'이 선택지를 고르자.'},
+ {id:'fin',t:'#tmis',w:()=>PL()&&S.tutFin,x:'튜토리얼 완료! 이제부터는 모든 버튼을 자유롭게 쓸 수 있다. 소리와 진동은 오른쪽 위 톱니바퀴 설정에서 바꾼다.'}];
 let TC=null;
 const tutOn=()=>!S.war&&(S.tut||S.tutFin);
-function tutStep(){if(!tutOn())return null;const d=S.tutD||[];return TUT.find(s=>!d.includes(s.id)&&(!s.r||d.includes(s.r))&&s.w())||null}
+function tutStep(){if(!tutOn())return null;const d=S.tutD||[];return TUT.find(s=>(s.live||!d.includes(s.id))&&(!s.r||d.includes(s.r))&&s.w())||null}
 function tutDone(id){S.tutD=S.tutD||[];if(!S.tutD.includes(id))S.tutD.push(id)}
-function tutTick(){const o=$('tut');if(!o)return;{const c=TC&&TUT.find(x=>x.id==TC);if(c&&c.wait&&c.wait()&&!(S.tutD||[]).includes(c.id)){tutDone(c.id);TC=null}}const s=tutStep();
- if(s&&s.wait&&s.wait()){tutDone(s.id);return tutTick()}
- const el=s&&document.querySelector(s.t);if(!s||!el||(!el.offsetParent&&s.t!='#mbox')){o.hidden=true;TC=null;return}
- if(TC!=s.id){TC=s.id;try{el.scrollIntoView({block:'nearest'})}catch(e){}}
- o.hidden=false;o.classList.toggle('wt',!!s.wait);const r=el.getBoundingClientRect(),hl=$('thole'),p=6;
+function tutLock(){const on=!!S.tut&&!S.war;const nx=nextAct(),M=on?TMv():null,pl=on&&S.phase=='plan';
+ document.querySelectorAll('#acts .act').forEach(b=>{if(pl)b.disabled=b.dataset.a!=nx;b.classList.toggle('tgo',pl&&b.dataset.a==nx)});
+ document.querySelectorAll('#slots [data-s]').forEach(b=>{if(pl)b.disabled=true});
+ const ab=$('autob');if(ab){ab.disabled=pl&&!(M.auto&&!S.tutAuto);ab.classList.toggle('tgo',pl&&M.auto&&!S.tutAuto)}
+ const ac=$('autoc');if(ac)ac.disabled=on;
+ document.querySelectorAll('#tabs button').forEach(b=>{const t=b.dataset.tab;b.disabled=on&&!(t==TAB||(pl&&M.tab&&!S.tutStat&&t=='stat')||(pl&&TAB=='stat'&&S.tutStat&&t=='home'&&(S.tutD||[]).includes('stab2')))});
+ if(evTp())document.querySelectorAll('#mbox [data-c]').forEach(b=>{b.disabled=+b.dataset.c!=S.ev.tp;b.classList.toggle('tgo',+b.dataset.c==S.ev.tp)})}
+let tutPoll=0;
+function tutTick(){const o=$('tut');if(!o)return;if(tutOn()&&!tutPoll)tutPoll=setTimeout(()=>{tutPoll=0;tutTick()},350);tutLock();const s=tutStep();
+ const sel=s&&(typeof s.t=='function'?s.t():s.t),el=sel&&document.querySelector(sel);if(!s||!el||(!el.offsetParent&&sel!='#mbox')){o.hidden=true;TC=null;return}
+ const key=s.id+'|'+sel;if(TC!=key){TC=key;try{el.scrollIntoView({block:'nearest'})}catch(e){}}
+ o.hidden=false;o.classList.toggle('wt',!!s.live);const r=el.getBoundingClientRect(),hl=$('thole'),p=6;
  Object.assign(hl.style,{left:r.left-p+'px',top:r.top-p+'px',width:r.width+p*2+'px',height:r.height+p*2+'px'});
- $('ttx').textContent=s.x;$('tct').textContent=S.tutFin?'튜토리얼 완료':`튜토리얼 · 미션 ${Math.min(S.m,7)+1}/8`;$('tnext').hidden=!!s.wait;$('tnext').textContent=s.id=='fin'?'확인':'다음';
+ $('ttx').textContent=typeof s.x=='function'?s.x():s.x;$('tct').textContent=S.tutFin?'튜토리얼 완료':`튜토리얼 · 미션 ${Math.min(S.m,7)+1}/8`;$('tnext').hidden=!!s.live;$('tnext').textContent=s.id=='fin'?'확인':'다음';
  const tp=$('ttip'),below=(r.top+r.height/2)<innerHeight/2;tp.style.top=below?Math.min(r.bottom+p+10,innerHeight-tp.offsetHeight-8)+'px':'';tp.style.bottom=below?'':Math.max(8,innerHeight-r.top+p+10)+'px';
  if(!below&&innerHeight-r.top+p+10+tp.offsetHeight>innerHeight){tp.style.bottom='';tp.style.top='8px'}}
 addEventListener('resize',()=>{TC=null;tutTick()});
+// ── 간부 자동 복무: 평범한 달은 자동, 중요한 달만 직접 ──
+function evScore(c){if(c.mg||c.rand)return -99;const tg=target();let s=0;const val=e=>{let v=0;for(const [k,x] of Object.entries(e||{})){if(k=='fat')v-=x*.25;else if(k=='men')v+=x*(S.men<40?1.4:.6);else v+=x*((tg(k)||0)>S[k]?1.5:.6)}return v};
+ if(c.rk)s=c.rk[0]*val(c.rk[1].e)+(1-c.rk[0])*(val(c.rk[2].e)-(c.rk[2].deb?6:0)-(c.rk[2].perf?4:0));else s=val(c.e)-(c.deb?6:0)+(c.perf||0)*1.5;return s}
+function stopPlan(){if(S.fat>=85)return `피로가 ${Math.round(S.fat)}이다. 직접 쉬어 가자.`;if(S.men<=20)return `멘탈이 ${Math.round(S.men)}로 위험하다. 직접 챙기자.`;return null}
+function stopEv(promo){const e=S.ev;if(promo)return '진급 소식이 있다.';if(!e)return null;if(e.bad)return `위기: ${e.t}. 직접 판단하자.`;if(e.rare)return `희귀 이벤트: ${e.t}!`;return null}
+function autoSvc(){if(!isK()||S.war||S.phase!='plan')return;const b0={};for(const k of ['str','skl','ldr','men','rep','fat'])b0[k]=S[k];
+ let n=0,why=null,evs=[];S.astop=null;
+ while(n<36){if(S.phase!='plan')break;if(n>0){why=stopPlan();if(why)break}
+  if(S.plan.length<4)autoFill();const r0=S.rank+'|'+S.nrank+'|'+S.orank;advance();n++;
+  const promo=r0!=S.rank+'|'+S.nrank+'|'+S.orank;
+  if(S.scq&&S.scq.length){why='새 이야기가 시작된다.';break}
+  if(S.phase=='event'){const w=stopEv(promo);if(w){why=w;break}
+   if(S.ev.mg){evs.push(S.ev.t);pick(1)}else{const cs=S.ev.c||[];let bi=0,bs=-1e9;cs.forEach((c,i)=>{const v=evScore(c);if(v>bs){bs=v;bi=i}});evs.push(S.ev.t);pick(bi)}
+   if(S.phase=='mgr')afterEv()}
+  if(S.phase!='plan'){why=S.phase=='year'?'연말 인사 심사다.':null;break}}
+ const d=Object.entries(b0).map(([k,v])=>[k,Math.round(S[k])-Math.round(v)]).filter(x=>x[1]);
+ S.astop=S.phase=='plan'?why:null;lg(`자동 복무 ${n}개월`+(evs.length?` · 지나간 일: ${evs.join(', ')}`:''));
+ note(`자동 복무 ${n}개월`,(d.map(([k,v])=>`${NM[k]} ${v>0?'+':''}${v}`).join(' · ')||'큰 변화 없음')+(why?` · 멈춤: ${why}`:''),1);render()}
+// ── 계급별 목표 ──
+function rgKey(){return S.career+(isO()?S.orank:S.nrank)}
+function rgInit(){if(!isK()||S.war)return;if(!S.rg||S.rg.k!=rgKey())S.rg={k:rgKey(),ev:0,tr:0,kp0:S.keyDone||0,done:[]}}
+function rgGoals(){rgInit();if(!S.rg)return [];const tg=target(),gaps=['str','skl','ldr','rep'].map(k=>[k,tg(k)-S[k]]).sort((a,b)=>b[1]-a[1]),[gk]=gaps[0],gv=Math.max(Math.ceil(tg(gk)||0),Math.round(S[gk])+(gaps[0][1]>0?0:10));
+ if(S.rg.sk==null){S.rg.sk=gk;S.rg.sv=Math.min(100,gv)}
+ const G=[{id:'ev',l:'측정 평가 우수 이상 2회',ok:S.rg.ev>=2,v:`${Math.min(S.rg.ev,2)}/2`},{id:'tr',l:'훈련 합격 이상 2회',ok:S.rg.tr>=2,v:`${Math.min(S.rg.tr,2)}/2`},{id:'st',l:`${NM[S.rg.sk]} ${S.rg.sv} 달성`,ok:S[S.rg.sk]>=S.rg.sv,v:`${Math.round(S[S.rg.sk])}`}];
+ if(isO()&&S.orank>=2&&S.orank<=5&&!S.b707)G.push({id:'kp',l:'주요직책 1회 임명',ok:(S.keyDone||0)>S.rg.kp0});return G}
+function rgCheck(){if(!isK()||S.war)return;const G=rgGoals();for(const g of G)if(g.ok&&!S.rg.done.includes(g.id)){S.rg.done.push(g.id);S.perf=(S.perf||0)+3;lg(`계급 목표 달성: ${g.l} · 진급 실적 +3`);toast(`계급 목표 달성 · ${g.l}`)}
+ if(G.length&&G.every(g=>g.ok)&&!S.rg.done.includes('all')){S.rg.done.push('all');S.perf=(S.perf||0)+3;add('rep',3);lg('이번 계급 목표를 모두 달성했다 · 진급 실적 +3 · 평판 +3');note('계급 목표 완수','진급 실적 +3 · 평판 +3',1)}}
+function rgHtml(){const G=rgGoals();if(!G.length)return '';const rn=rankName().split(' · ')[0];return `<div class="rgh"><b>${rn} 계급 목표</b><small>하나 달성할 때마다 진급 실적 +3</small></div><ul>${G.map(g=>`<li class="${g.ok?'ok':''}">${g.ok?'✔':'○'} ${g.l}${g.v&&!g.ok?` <em>${g.v}</em>`:''}</li>`).join('')}</ul>`}
 function ach(a){if(!S.ach.includes(a))S.ach.push(a);if(!L.ach.includes(a)){L.ach.push(a);saveL();toast(`훈장 수여 · ${a}`)}}
 function checkAch(){for(const [n,,f] of ACHS)if(f&&!S.ach.includes(n)&&f(S))ach(n)}
 function addC(k,v,lab){const a=L.cdx[k];if(!a.includes(v)){a.push(v);saveL();toast(`도감 등록 · ${lab}`)}}
@@ -1336,6 +1386,7 @@ function gradeEv(g,how,x){const e=S.ev,crit=g==3&&Math.random()<.15*(hasT('lucky
  for(const [k,v] of Object.entries(r))add(k,v);
  if(hasT('comp')){if(g>=2)add('rep',2);if(g==0)add('men',-3)}
  const pv=(e.cat=='tr'?[0,2,3,4]:e.cat=='ev'?[-3,1,2,3]:[-1,1,2,3])[g]+(crit?1:0);S.perf=(S.perf||0)+pv;
+ if(isK()&&!S.war){rgInit();if(S.rg){if(e.cat=='ev'&&g>=2)S.rg.ev++;if(e.cat=='tr'&&g>=1)S.rg.tr++}}
  let pd=0;if(e.cat=='ev'&&g==0&&S.career=='enl'&&!S.tut&&(S.rank==1||S.rank==2)){pd=S.rank==1?2:1;S.pd=(S.pd||0)+pd}
  if(g>=2){S.st=(S.st||0)+1;S.maxSt=Math.max(S.maxSt||0,S.st)}else S.st=0;
  const sb=S.st>=3?Math.min(3,S.st-2):0;if(sb)add('rep',sb);
@@ -1528,16 +1579,17 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  else if(b.dataset.a||b.dataset.s!=null)sfx('slot');else if(!b.classList.contains('sb')&&!b.classList.contains('fire'))sfx('tap');
  act(b)});
 function act(b){const d=b.dataset;
- if(d.a){S.asel=d.a;if(S.plan.length<4)S.plan.push(d.a);render()}
- else if(d.s!=null){if(+d.s>=S.sched.f.length){S.plan.splice(+d.s,1);render()}}
- else if(b.id=='autob'){if(S.tut)S.tutAuto=1;autoFill();render()}
+ if(d.a){if(S.tut&&S.phase=='plan'&&d.a!=nextAct())return;S.asel=d.a;if(S.plan.length<4)S.plan.push(d.a);render()}
+ else if(d.s!=null){if(S.tut)return;if(+d.s>=S.sched.f.length){S.plan.splice(+d.s,1);render()}}
+ else if(b.id=='autob'){if(S.tut){if(!TMv().auto||S.tutAuto)return;S.tutAuto=1}autoFill();render()}
  else if(b.id=='ffb')ff();
+ else if(b.id=='asv')autoSvc();
  else if(d.path)choosePath(d.path);
  else if(d.t!=null)pickT(+d.t);
  else if(d.k!=null)pickC(+d.k);
  else if('unit' in d)goUnit();
  else if('comm' in d)startOFF();
- else if(b.id=='go')advance();
+ else if(b.id=='go'){S.astop=null;advance()}
  else if(d.c!=null)pick(+d.c);
  else if(d.end)finish(d.end);
  else if(d.yr){const Y=S.yr;
